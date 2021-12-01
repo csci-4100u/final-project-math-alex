@@ -40,6 +40,8 @@ dependencies:
   geocoding:
   provider:
   material_floating_search_bar: ^0.3.6
+  firebase_core:
+  cloud_firestore:
   
   
 
