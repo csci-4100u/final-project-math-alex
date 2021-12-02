@@ -116,7 +116,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
+    return SingleChildScrollView(child: Form(
       key: formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -156,6 +156,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
+                readOnly: true,
                 onTap: (){_selectDate(context, dateinput1);},
                 controller: dateinput1,
                 decoration: const InputDecoration(
@@ -175,6 +176,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
+                readOnly: true,
                 onTap: () {
                   Future<TimeOfDay?> pickedTime = showTimePicker(context: context, initialTime: TimeOfDay.now(),);
                   pickedTime.then((timeOfDay){
@@ -205,6 +207,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
+                readOnly: true,
                 onTap: (){_selectDate(context, dateinput2);},
                 controller: dateinput2,
                 decoration: const InputDecoration(
@@ -225,6 +228,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
+                readOnly: true,
                 onTap: () {
                   Future<TimeOfDay?> pickedTime = showTimePicker(context: context, initialTime: TimeOfDay.now(),);
                   pickedTime.then((timeOfDay){
@@ -286,7 +290,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   _selectDate(BuildContext context, TextEditingController controller) async {

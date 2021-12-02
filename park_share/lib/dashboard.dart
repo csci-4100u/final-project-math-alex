@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -90,12 +91,15 @@ class _DashboardWidgetState extends State<DashboardWidget> {
     void _onItemTapped(int index) {
       setState(() {
       _selectedIndex = index;
-      if(index == 0) {}
+      if(index == 0) {Navigator.push(context,
+                        MaterialPageRoute(
+                          builder: (context) => ParkingMapPage(),
+                        ),);}
       if(index == 1) {
         Navigator.push(context,
-                    MaterialPageRoute(
-                        builder: (context) => PostAdMainPage(),
-                    ),);
+                        MaterialPageRoute(
+                            builder: (context) => PostAdMainPage(),
+                        ),);
       }
       
       if(index == 2) {}
