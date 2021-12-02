@@ -11,6 +11,7 @@ class FireBaseHelper {
 
   static FireBaseHelper fbHelper = FireBaseHelper._privateConstructor();
 
+  //Firebase.initializeApp();
   CollectionReference collectionReference = FirebaseFirestore.instance.collection("Ads");
 
   Future<void> postAd(String lot, String title, String note, String userID, String availableFrom, String availableTill, double rate,) {
