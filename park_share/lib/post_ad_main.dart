@@ -100,8 +100,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   TextEditingController timeinput2 = TextEditingController();
   TextEditingController rateinput = TextEditingController();
 
-  List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
-                              'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
+  //List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
+  //                            'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
 
   List<DropdownMenuItem<String>> menuItems = const [
     DropdownMenuItem(child: Text("Founders Lot 1"),value: "Founders Lot 1"),
@@ -184,7 +184,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                                     _selectedTime = "";
                                   }                           
                                   else {
-                                    _selectedTime = '${timeOfDay.hour}:${timeOfDay.minute}';
+                                    _selectedTime = timeOfDay.format(context);
                                   }
                                   timeinput1.text = _selectedTime;                                  
                                   });});                  
@@ -236,7 +236,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                                     _selectedTime = "";
                                   }                           
                                   else {
-                                    _selectedTime = '${timeOfDay.hour}:${timeOfDay.minute}';
+                                    _selectedTime = timeOfDay.format(context);
                                   }
                                   timeinput2.text = _selectedTime;                                  
                                   });});                  
@@ -303,7 +303,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
     if (picked != null && picked != selectedDate){
       setState(() {
         selectedDate = picked;
-        controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
+        //controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
+        controller.text = selectedDate.toString().substring(0,11);
       });
     }
   }
