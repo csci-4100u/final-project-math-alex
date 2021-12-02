@@ -17,7 +17,7 @@ class _DashboardPageState extends State<DashboardPage> {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
           centerTitle: true,
-          title: Text("PARK IT"),),
+          title: const Text("PARK IT", style: TextStyle(color: Colors.black),),),
         body: DashboardWidget(),
     );
 
@@ -90,7 +90,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
     void _onItemTapped(int index) {
       setState(() {
       _selectedIndex = index;
-      if(index == 0) Navigator.popUntil(context, ((route) => route.isFirst));
+      if(index == 0) ;
       if(index == 1) {
         Navigator.push(context,
                     MaterialPageRoute(
@@ -102,6 +102,8 @@ class _DashboardWidgetState extends State<DashboardWidget> {
 
       if(index == 3) {}
 
+      // this takes you to the homepage
+      // Navigator.popUntil(context, ((route) => route.isFirst));
     });
   }
 

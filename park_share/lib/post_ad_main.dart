@@ -5,8 +5,6 @@ import 'package:park_share/dashboard.dart';
 class PostAdMainPage extends StatefulWidget {
   const PostAdMainPage({ Key? key }) : super(key: key);
 
-  
-
   final String pageTitle = "PARK IT";
 
   @override
@@ -15,17 +13,17 @@ class PostAdMainPage extends StatefulWidget {
 
 class _PostAdMainPageState extends State<PostAdMainPage> {
   
-
-  int _selectedIndex = 2;
+ int _selectedIndex = 2;
 
   @override
   Widget build(BuildContext context) {
     
     return Scaffold(
       appBar: AppBar(
+        leading: const BackButton(color: Colors.black,),
         backgroundColor: Colors.white,
         centerTitle: true,
-        title: Text(widget.pageTitle),
+        title: Text(widget.pageTitle, style:TextStyle(color: Colors.black)),
         actions: <Widget>[
           IconButton(
             onPressed: (){
@@ -62,15 +60,23 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
   void _onItemTapped(int index) {
       setState(() {
       _selectedIndex = index;
-      if(index == 0){ Navigator.push(context,
-                     MaterialPageRoute(
-                        builder: (context) => DashboardPage(),
-                    ),);
+      if(index == 0){ 
+        
+        WidgetsBinding.instance!.addPostFrameCallback((_) {
+          Navigator.push(context,
+                              MaterialPageRoute(
+                                  builder: (context) => DashboardPage(),
+                              ),);
+         });
+        
       }
       if(index == 1) {}
       //if(index == 2) Navigator.pushNamed(context, '/post_ad_main');
     });
   }
+
+  
+
 }
 
 class PostAdWidget extends StatefulWidget {
@@ -84,7 +90,13 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   String dropdownValue = "Founders Lot 1";
   String? selectedValue = null;
+  DateTime selectedDate = DateTime.now();
+  String _selectedTime = "";
 
+  TextEditingController dateinput1 = TextEditingController();
+  TextEditingController dateinput2 = TextEditingController();
+  TextEditingController timeinput1 = TextEditingController();
+  TextEditingController timeinput2 = TextEditingController();
 
   List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
                               'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
@@ -108,7 +120,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
-            padding: const EdgeInsets.fromLTRB(0.0, 20.0, 0.0, 0.0),
+            padding: const EdgeInsets.fromLTRB(0.0, 20.0, 0.0, 10.0),
             child: const Text("POST AD", )
           ),
           //const Text("LOCATION", textAlign: TextAlign.left,),
@@ -142,7 +154,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
-                //controller: controller1,
+                onTap: (){_selectDate(context, dateinput1);},
+                controller: dateinput1,
                 decoration: const InputDecoration(
                   //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   label: Text("FROM DATE"),
@@ -160,25 +173,19 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
-                //controller: controller1,
-                decoration: const InputDecoration(
-                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  label: Text("TILL DATE"),
-                  border: OutlineInputBorder(),
-                  floatingLabelBehavior: FloatingLabelBehavior.auto,
-                  hintText: 'Enter the date the parking pass expires',
-                ),
-                validator: (String? value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter a valid date';
-                  }
-                  return null;
+                onTap: () {
+                  Future<TimeOfDay?> pickedTime = showTimePicker(context: context, initialTime: TimeOfDay.now(),);
+                  pickedTime.then((timeOfDay){
+                    setState( () {if(timeOfDay == null) {
+                                    _selectedTime = "";
+                                  }                           
+                                  else {
+                                    _selectedTime = '${timeOfDay.hour}:${timeOfDay.minute}';
+                                  }
+                                  timeinput1.text = _selectedTime;                                  
+                                  });});                  
                 },
-          ),),
-          Container(
-            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
-              child:TextFormField(
-                //controller: controller1,
+                controller: timeinput1,
                 decoration: const InputDecoration(
                   //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   label: Text("FROM TIME"),
@@ -196,7 +203,39 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
-                //controller: controller1,
+                onTap: (){_selectDate(context, dateinput2);},
+                controller: dateinput2,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("TILL DATE"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'Enter the date the parking pass expires',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a valid date';
+                  }
+                  return null;
+                },
+          ),),
+         
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                onTap: () {
+                  Future<TimeOfDay?> pickedTime = showTimePicker(context: context, initialTime: TimeOfDay.now(),);
+                  pickedTime.then((timeOfDay){
+                    setState( () {if(timeOfDay == null) {
+                                    _selectedTime = "";
+                                  }                           
+                                  else {
+                                    _selectedTime = '${timeOfDay.hour}:${timeOfDay.minute}';
+                                  }
+                                  timeinput2.text = _selectedTime;                                  
+                                  });});                  
+                },
+                controller: timeinput2,
                 decoration: const InputDecoration(
                   //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   label: Text("TILL TIME"),
@@ -225,5 +264,20 @@ class _PostAdWidgetState extends State<PostAdWidget> {
         ],
       ),
     );
+  }
+
+  _selectDate(BuildContext context, TextEditingController controller) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: selectedDate, // Refer step 1
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2025),
+    );
+    if (picked != null && picked != selectedDate){
+      setState(() {
+        selectedDate = picked;
+        controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
+      });
+    }
   }
 }
