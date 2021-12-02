@@ -90,7 +90,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
     void _onItemTapped(int index) {
       setState(() {
       _selectedIndex = index;
-      if(index == 0) ;
+      if(index == 0) {}
       if(index == 1) {
         Navigator.push(context,
                     MaterialPageRoute(

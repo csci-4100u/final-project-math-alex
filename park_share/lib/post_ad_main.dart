@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:park_share/dashboard.dart';
+import 'package:park_share/post_ad_helper.dart';
 
 
 class PostAdMainPage extends StatefulWidget {
@@ -89,7 +90,7 @@ class PostAdWidget extends StatefulWidget {
 class _PostAdWidgetState extends State<PostAdWidget> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   String dropdownValue = "Founders Lot 1";
-  String? selectedValue = null;
+  String? selectedLot;
   DateTime selectedDate = DateTime.now();
   String _selectedTime = "";
 
@@ -97,11 +98,12 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   TextEditingController dateinput2 = TextEditingController();
   TextEditingController timeinput1 = TextEditingController();
   TextEditingController timeinput2 = TextEditingController();
+  TextEditingController rateinput = TextEditingController();
 
   List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
                               'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
 
-  List<DropdownMenuItem<String>> menuItems = [
+  List<DropdownMenuItem<String>> menuItems = const [
     DropdownMenuItem(child: Text("Founders Lot 1"),value: "Founders Lot 1"),
     DropdownMenuItem(child: Text("Founders Lot 2"),value: "Founders Lot 2"),
     DropdownMenuItem(child: Text("Founders Lot 3"),value: "Founders Lot 3"),
@@ -129,13 +131,13 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: DropdownButtonFormField(
                 decoration: InputDecoration(
-                  label: Text("LOCATION"),
+                  label: const Text("LOCATION"),
                   enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.grey, width: 2),
+                    borderSide: const BorderSide(color: Colors.grey, width: 2),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   border: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.white, width: 2),
+                    borderSide: const BorderSide(color: Colors.white, width: 2),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   filled: true,
@@ -143,10 +145,10 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                 ),
                 validator: (value) => value == null ? "Select a country" : null,
                 dropdownColor: Colors.white,
-                value: selectedValue,
+                value: selectedLot,
                 onChanged: (String? newValue) {
                   setState(() {
-                    selectedValue = newValue!;
+                    selectedLot = newValue!;
                   });
                 },
                 items: menuItems),
@@ -250,13 +252,34 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   return null;
                 },
           ),),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                controller: rateinput,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("RENTAL RATE (\$)"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'hourly rate',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a dollar amount';
+                  }
+                  return null;
+                },
+          ),),
           
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16.0),
             child: ElevatedButton(
               style: ButtonStyle(backgroundColor: MaterialStateProperty.all<Color>(Colors.black)),
               onPressed: () {
-                Navigator.pop(context);
+                print("POST AD button clicked");
+                FireBaseHelper.fbHelper.postAd(selectedLot.toString(), "Daily rental", "memo", "userID", 
+                  dateinput1.text + " " + timeinput1.text, dateinput2.text + " " + timeinput2.text, double.parse(rateinput.text));
+                //Navigator.pop(context); 
               },
               child: const Text('            POST AD            ', style: TextStyle(color: Colors.white),),
             ),
