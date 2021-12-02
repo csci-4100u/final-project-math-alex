@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/dashboard.dart';
+import 'post_ad_main.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/provider_helper.dart';
 import 'package:provider/provider.dart';
@@ -14,11 +16,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'PARK IT',
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: ParkingMapPage(),
+      home: DashboardPage(),
     );
   }
 }

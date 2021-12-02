@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/dashboard.dart';
 
 
 class PostAdMainPage extends StatefulWidget {
@@ -61,8 +62,12 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
   void _onItemTapped(int index) {
       setState(() {
       _selectedIndex = index;
-      if(index == 0) Navigator.popUntil(context, ((route) => route.isFirst));
-      if(index == 1) Navigator.pushNamed(context, '/main_list');
+      if(index == 0){ Navigator.push(context,
+                     MaterialPageRoute(
+                        builder: (context) => DashboardPage(),
+                    ),);
+      }
+      if(index == 1) {}
       //if(index == 2) Navigator.pushNamed(context, '/post_ad_main');
     });
   }
