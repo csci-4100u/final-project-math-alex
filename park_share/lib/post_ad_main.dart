@@ -1,0 +1,224 @@
+import 'package:flutter/material.dart';
+
+
+class PostAdMainPage extends StatefulWidget {
+  const PostAdMainPage({ Key? key }) : super(key: key);
+
+  
+
+  final String pageTitle = "PARK IT";
+
+  @override
+  _PostAdMainPageState createState() => _PostAdMainPageState();
+}
+
+class _PostAdMainPageState extends State<PostAdMainPage> {
+  
+
+  int _selectedIndex = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        centerTitle: true,
+        title: Text(widget.pageTitle),
+        actions: <Widget>[
+          IconButton(
+            onPressed: (){
+              //Navigator.pushNamed(context, '/map');
+            },
+            icon: Icon(Icons.map_outlined),
+          ),]),
+      body: PostAdWidget(),
+      bottomNavigationBar: BottomNavigationBar(
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home, color: Colors.black54,),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.list_alt, color: Colors.black54,),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add_circle_outline, color: Colors.black54,),
+            label: '',      
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outlined, color: Colors.black54,),
+            label: '',            
+          ),
+        ],
+        currentIndex: _selectedIndex,
+        selectedItemColor: Colors.amber[800],
+        onTap: _onItemTapped,),
+    );
+  }
+
+  void _onItemTapped(int index) {
+      setState(() {
+      _selectedIndex = index;
+      if(index == 0) Navigator.popUntil(context, ((route) => route.isFirst));
+      if(index == 1) Navigator.pushNamed(context, '/main_list');
+      //if(index == 2) Navigator.pushNamed(context, '/post_ad_main');
+    });
+  }
+}
+
+class PostAdWidget extends StatefulWidget {
+  const PostAdWidget({ Key? key }) : super(key: key);
+
+  @override
+  _PostAdWidgetState createState() => _PostAdWidgetState();
+}
+
+class _PostAdWidgetState extends State<PostAdWidget> {
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  String dropdownValue = "Founders Lot 1";
+  String? selectedValue = null;
+
+
+  List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
+                              'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
+
+  List<DropdownMenuItem<String>> menuItems = [
+    DropdownMenuItem(child: Text("Founders Lot 1"),value: "Founders Lot 1"),
+    DropdownMenuItem(child: Text("Founders Lot 2"),value: "Founders Lot 2"),
+    DropdownMenuItem(child: Text("Founders Lot 3"),value: "Founders Lot 3"),
+    DropdownMenuItem(child: Text("Founders Lot 4"),value: "Founders Lot 4"),
+    DropdownMenuItem(child: Text("Founders Lot 5"),value: "Founders Lot 5"),
+    DropdownMenuItem(child: Text("Commencement Lot"),value: "Commencement Lot"),
+    DropdownMenuItem(child: Text("Simcoe Vilaage Lot"),value: "Simcoe Vilaage Lot"),
+    DropdownMenuItem(child: Text("Mary Street"),value: "Mary Street"),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.fromLTRB(0.0, 20.0, 0.0, 0.0),
+            child: const Text("POST AD", )
+          ),
+          //const Text("LOCATION", textAlign: TextAlign.left,),
+          Container(
+            
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: DropdownButtonFormField(
+                decoration: InputDecoration(
+                  label: Text("LOCATION"),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey, width: 2),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white, width: 2),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                ),
+                validator: (value) => value == null ? "Select a country" : null,
+                dropdownColor: Colors.white,
+                value: selectedValue,
+                onChanged: (String? newValue) {
+                  setState(() {
+                    selectedValue = newValue!;
+                  });
+                },
+                items: menuItems),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                //controller: controller1,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("FROM DATE"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'Enter the date the parking pass is valid from',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a valid date';
+                  }
+                  return null;
+                },
+          ),),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                //controller: controller1,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("TILL DATE"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'Enter the date the parking pass expires',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a valid date';
+                  }
+                  return null;
+                },
+          ),),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                //controller: controller1,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("FROM TIME"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'Enter the time the parking pass starts',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a time';
+                  }
+                  return null;
+                },
+          ),),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+              child:TextFormField(
+                //controller: controller1,
+                decoration: const InputDecoration(
+                  //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  label: Text("TILL TIME"),
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  hintText: 'Enter the time the parking pass expires',
+                ),
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter a time';
+                  }
+                  return null;
+                },
+          ),),
+          
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: ElevatedButton(
+              style: ButtonStyle(backgroundColor: MaterialStateProperty.all<Color>(Colors.black)),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('            POST AD            ', style: TextStyle(color: Colors.white),),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
