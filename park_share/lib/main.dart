@@ -4,8 +4,14 @@ import 'post_ad_main.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/provider_helper.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
-void main(List<String> args) {
+import 'GridView.dart';
+
+void main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(MultiProvider(
     providers: [ChangeNotifierProvider(create: (_) => ProviderHelper())],
     child: MyApp(),
