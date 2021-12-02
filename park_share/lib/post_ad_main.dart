@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:park_share/dashboard.dart';
 import 'package:park_share/post_ad_helper.dart';
+import 'dart:math' as math;
 
 
 class PostAdMainPage extends StatefulWidget {
@@ -259,7 +260,12 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
               child:TextFormField(
+
+                onEditingComplete: () {
+                  rateinput.text = RentalRateFormatter.formatRate(rateinput.text);
+                },
                 controller: rateinput,
+                keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                   //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   label: Text("RENTAL RATE (\$)"),
@@ -298,13 +304,13 @@ class _PostAdWidgetState extends State<PostAdWidget> {
       context: context,
       initialDate: selectedDate, // Refer step 1
       firstDate: DateTime.now(),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2022)
     );
     if (picked != null && picked != selectedDate){
       setState(() {
         selectedDate = picked;
         //controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
-        controller.text = selectedDate.toString().substring(0,11);
+        controller.text = selectedDate.toString().substring(0,11); // truncating time components
       });
     }
   }

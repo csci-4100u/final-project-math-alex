@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-
 class FireBaseHelper {
 
   FireBaseHelper._privateConstructor();
@@ -30,6 +29,31 @@ class FireBaseHelper {
       .catchError((error) => print("Failed to post ad: $error"));
   }
 
+}
+
+class RentalRateFormatter {
+
+  RentalRateFormatter._privateConstructor();
+  static RentalRateFormatter rateFormatter = RentalRateFormatter._privateConstructor();
+  
+
+  static String formatRate(String input){
+    String formattedString = input.trim();
+    int decimalIndex = input.indexOf('.');
+    int inputLength = input.length;
+
+    if(decimalIndex == -1){
+      return input;
+    }else if(inputLength == decimalIndex + 1){
+      formattedString = input.substring(0,decimalIndex+1) + "00";
+    }else if(inputLength == decimalIndex + 2){
+      formattedString = input.substring(0,decimalIndex+2) + "0";
+    }else if(inputLength >= decimalIndex + 3){
+      formattedString = input.substring(0,decimalIndex+3);
+    }
+
+    return formattedString;
+  }
 }
 
 
