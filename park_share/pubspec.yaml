@@ -41,12 +41,15 @@ dependencies:
   provider:
   material_floating_search_bar: ^0.3.6
   firebase_core:
+  firebase_storage: ^10.2.0
   cloud_firestore:
   url_launcher: ^6.0.17
   qr_flutter: ^4.0.0
   intl: ^0.17.0
   date_format: ^2.0.4
   fluttertoast: ^8.0.8
+  path_provider: ^2.0.7
+  
   
   
 
