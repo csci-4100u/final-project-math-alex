@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/dashboard.dart';
 import 'forgot_password.dart';
 import "registration.dart";
 
@@ -98,6 +99,10 @@ class _LoginPageState extends State<LoginPage> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Processing Data')),
                         );
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => const DashboardPage()));
                         //Navigator.push(
                         // context,
                         // MaterialPageRoute(

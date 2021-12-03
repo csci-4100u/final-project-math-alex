@@ -12,6 +12,7 @@ import 'dashboard.dart';
 import 'payment.dart';
 import 'QRCode.dart';
 import 'GridView.dart';
+import 'login.dart';
 
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,7 +31,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: DashboardPage(),
+      home: LoginPage(),
     );
   }
 }
