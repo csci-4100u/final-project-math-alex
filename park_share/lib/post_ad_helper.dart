@@ -18,6 +18,7 @@ class FireBaseHelper {
   //Firebase.initializeApp();
   CollectionReference collectionReference =
       FirebaseFirestore.instance.collection("Ads");
+
   Future<void> uploadImage(File imageFile, String ImageName) async {
     String url;
     FirebaseStorage _storage = FirebaseStorage.instance;
@@ -79,14 +80,64 @@ class RentalRateFormatter {
   }
 }
 
-class DateTimerHelper {
+class DateTimeHelper {
   //String _setTime, _setDate;
 
   //String _hour, _minute, _time;
 
   //String dateTime;
 
+  DateTimeHelper._privateConstructor();
+  static DateTimeHelper dateTimeHelper =
+      DateTimeHelper._privateConstructor();
+
+
   DateTime selectedDate = DateTime.now();
 
   TimeOfDay selectedTime = TimeOfDay(hour: 00, minute: 00);
+
+
+  static String formatDate(DateTime rawDate){
+    String formattedDate = ""; // want this to be in format of 'December 18, 2021 at 12:00:00:00 PM'
+    String stringMonth = "";
+    int numericMonth = rawDate.month;
+
+    if(numericMonth == 1){
+      stringMonth = "January";
+    }else if (numericMonth == 2){
+      stringMonth = "February";
+    }else if (numericMonth == 3){
+      stringMonth = "March";
+    }else if (numericMonth == 4){
+      stringMonth = "April";
+    }else if (numericMonth == 5){
+      stringMonth = "May";
+    }else if (numericMonth == 6){
+      stringMonth = "June";
+    }else if (numericMonth == 7){
+      stringMonth = "July";
+    }else if (numericMonth == 8){
+      stringMonth = "August";
+    }else if (numericMonth == 9){
+      stringMonth = "September";
+    }else if (numericMonth == 10){
+      stringMonth = "October";
+    }else if (numericMonth == 11){
+      stringMonth = "November";
+    }else if (numericMonth == 12){
+      stringMonth = "December";
+    }
+
+    formattedDate = stringMonth
+                   + " "
+                   + rawDate.day.toString()
+                   + ", "
+                   + rawDate.year.toString()
+                   + " at ";
+    
+
+    return formattedDate;
+
+  }
+
 }

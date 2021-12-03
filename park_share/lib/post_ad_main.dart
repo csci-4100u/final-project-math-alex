@@ -123,6 +123,9 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   String InputedData = "";
   DateTime selectedDate = DateTime.now();
   String _selectedTime = "";
+  String title = "";
+  String memo = "";
+  String userID = "user"; // TODO get user ID from login information
   String QRCodeUrl = "";
 
   TextEditingController dateinput1 = TextEditingController();
@@ -130,6 +133,9 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   TextEditingController timeinput1 = TextEditingController();
   TextEditingController timeinput2 = TextEditingController();
   TextEditingController rateinput = TextEditingController();
+  TextEditingController titleinput = TextEditingController();
+  TextEditingController noteinput = TextEditingController();
+
 
   //List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
   //                            'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
@@ -186,6 +192,44 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   });
                 },
                 items: menuItems),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: TextFormField(
+              controller: titleinput,
+              decoration: const InputDecoration(
+                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                label: Text("TITLE"),
+                border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                hintText: 'Enter the title for your ad',
+              ),
+              validator: (String? value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter a valid text';
+                }
+                return null;
+              },
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: TextFormField(
+              controller: noteinput,
+              decoration: const InputDecoration(
+                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                label: Text("NOTE"),
+                border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                hintText: 'Enter a brief memo for your ad',
+              ),
+              validator: (String? value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter a valid text';
+                }
+                return null;
+              },
+            ),
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
@@ -356,20 +400,20 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                       rateinput.text +
                       "\n" +
                       "UserPosted: " +
-                      "User123" +
+                      userID +
                       "\n" +
                       "Avaliable till: " +
                       dateinput2.text +
                       " " +
                       timeinput2.text);
                   QRCodeToImage(
-                      selectedLot.toString() + rateinput.text + "User12");
+                      selectedLot.toString() + rateinput.text + userID);
                   print(FireBaseHelper.fbHelper.QRCodeLink);
                   FireBaseHelper.fbHelper.postAd(
                       selectedLot.toString(),
-                      "Daily rental",
-                      "memo",
-                      "userID",
+                      titleinput.text,
+                      noteinput.text,
+                      userID,
                       dateinput1.text + " " + timeinput1.text,
                       dateinput2.text + " " + timeinput2.text,
                       FireBaseHelper.fbHelper.QRCodeLink,
@@ -411,15 +455,17 @@ class _PostAdWidgetState extends State<PostAdWidget> {
         context: context,
         initialDate: selectedDate, // Refer step 1
         firstDate: DateTime.now(),
-        lastDate: DateTime(2022));
+        lastDate: DateTime.now().add(const Duration(days: 365)));
     if (picked != null && picked != selectedDate) {
       setState(() {
         selectedDate = picked;
         //controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
-        controller.text = selectedDate
-            .toString()
-            .substring(0, 11); // truncating time components
+        controller.text = DateTimeHelper.formatDate(selectedDate);
+            //.toString()
+            //.substring(0, 11); // truncating time components
       });
     }
   }
+
+
 }
