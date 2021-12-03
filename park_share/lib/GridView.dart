@@ -50,7 +50,8 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
-      stream: getFilteredData(ParkingLot),
+      // getFilteredData(ParkingLot),
+      stream: ads.snapshots(),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (!snapshot.hasData) {
           return Center(child: const Text('Loading events...'));

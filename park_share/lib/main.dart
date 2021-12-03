@@ -28,10 +28,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'PARK IT',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: LoginPage(),
+      theme: ThemeData(primarySwatch: Colors.teal),
+      home: DashboardPage(),
     );
   }
 }

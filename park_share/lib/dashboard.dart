@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
 import 'package:park_share/account_details.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({Key? key}) : super(key: key);
@@ -16,14 +17,21 @@ class _DashboardPageState extends State<DashboardPage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.teal,
+        elevation: 0,
         centerTitle: true,
-        title: const Text(
-          "PARK IT",
-          style: TextStyle(color: Colors.black),
-        ),
+        title: Text("PARK IT",
+            style: GoogleFonts.playfairDisplay(
+              fontStyle: FontStyle.normal,
+              fontWeight: FontWeight.bold,
+              fontSize: 35,
+              color: Colors.white,
+            )),
       ),
-      body: DashboardWidget(),
+      body: Container(
+        child: DashboardWidget(),
+        decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
+      ),
     );
   }
 }
@@ -43,20 +51,38 @@ class _DashboardWidgetState extends State<DashboardWidget> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: EdgeInsets.fromLTRB(30.0, 30.0, 30.0, 10.0),
+      padding: EdgeInsets.fromLTRB(90.0, 60.0, 90.0, 10.0),
       children: [
         Container(
             alignment: Alignment.center,
-            padding: EdgeInsets.all(20.0),
-            child: Text("Welcome " + userName + "!",
-                style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold))),
+            padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 20.0),
+            child: ListTile(
+                title: Text("  Welcome " + userName + "!",
+                    style: GoogleFonts.playfairDisplay(
+                      fontStyle: FontStyle.normal,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 25,
+                      color: Colors.black,
+                    )),
+                subtitle: Text("  Please select one of the following options:",
+                    style: GoogleFonts.playfairDisplay(
+                      fontStyle: FontStyle.italic,
+                      fontSize: 11,
+                      color: Colors.black,
+                    )))),
         Card(
+          elevation: 10,
           child: ListTile(
             leading: Icon(
               Icons.search,
               color: Colors.blue,
             ),
-            title: Text("          Search parking"),
+            title: Text("    Search parking",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontSize: 16,
+                  color: Colors.black,
+                )),
             onTap: () {
               _selectedIndex = 0;
               _onItemTapped(_selectedIndex);
@@ -64,25 +90,18 @@ class _DashboardWidgetState extends State<DashboardWidget> {
           ),
         ),
         Card(
+          elevation: 10,
           child: ListTile(
             leading: Icon(
-              Icons.add_circle_outline,
-              color: Colors.amber,
-            ),
-            title: Text("          Post Ad"),
-            onTap: () {
-              _selectedIndex = 1;
-              _onItemTapped(_selectedIndex);
-            },
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: Icon(
-              Icons.person,
+              Icons.view_quilt,
               color: Colors.grey,
             ),
-            title: Text("          My Profile"),
+            title: Text("    View QRCodes",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontSize: 16,
+                  color: Colors.black,
+                )),
             onTap: () {
               _selectedIndex = 2;
               _onItemTapped(_selectedIndex);
@@ -90,12 +109,56 @@ class _DashboardWidgetState extends State<DashboardWidget> {
           ),
         ),
         Card(
+          elevation: 10,
+          child: ListTile(
+            leading: Icon(
+              Icons.add_circle_outline,
+              color: Colors.amber,
+            ),
+            title: Text("    Post Ad",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontSize: 16,
+                  color: Colors.black,
+                )),
+            onTap: () {
+              _selectedIndex = 1;
+              _onItemTapped(_selectedIndex);
+            },
+          ),
+        ),
+        Card(
+          elevation: 10,
+          child: ListTile(
+            leading: Icon(
+              Icons.person,
+              color: Colors.grey,
+            ),
+            title: Text("    My Profile",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontSize: 16,
+                  color: Colors.black,
+                )),
+            onTap: () {
+              _selectedIndex = 2;
+              _onItemTapped(_selectedIndex);
+            },
+          ),
+        ),
+        Card(
+          elevation: 10,
           child: ListTile(
             leading: Icon(
               Icons.logout,
               color: Colors.redAccent,
             ),
-            title: Text("          Logout"),
+            title: Text("    Logout",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontSize: 16,
+                  color: Colors.black,
+                )),
             onTap: () {
               _selectedIndex = 4;
               _onItemTapped(_selectedIndex);
