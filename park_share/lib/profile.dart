@@ -1,12 +1,16 @@
 class Profile {
-  String _name = "", _email = "", _password = "", _type = "";
+  String _fname = "", _lname = "", _email = "", _password = "";
   int _sid = 0;
   Car? car;
 
-  Profile(this._name, this._email, this._sid, this._password);
+  Profile(this._fname, this._lname, this._email, this._sid, this._password);
 
-  getName() {
-    return _name;
+  getFirstName() {
+    return _fname;
+  }
+
+  getLastName() {
+    return _fname;
   }
 
   getEmail() {
@@ -21,12 +25,12 @@ class Profile {
     return _password;
   }
 
-  getType() {
-    return _type;
+  setFirstName(String fname) {
+    _fname = fname;
   }
 
-  setName(String name) {
-    _name = name;
+  setLastName(String lname) {
+    _fname = lname;
   }
 
   setEmail(String email) {
@@ -39,10 +43,6 @@ class Profile {
 
   setPassword(String password) {
     _password = password;
-  }
-
-  setType(String type) {
-    _type = type;
   }
 }
 
