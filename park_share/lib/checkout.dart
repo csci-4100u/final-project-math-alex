@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/QRCode.dart';
+import 'BottomSheet.dart';
 import 'payment.dart';
 
 class Checkout extends StatelessWidget {
@@ -96,7 +98,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                     ),
                   ),
                   Text(
-                    "\$35.45",
+                    "\$ ${SelectedAd[0].Cost}",
                     style: new TextStyle(
                         fontSize: 18.0, fontWeight: FontWeight.bold),
                   ),
@@ -110,7 +112,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                     ),
                   ),
                   Text(
-                    "Founder's Lot 2",
+                    SelectedAd[0].ParkingLot,
                     style: new TextStyle(
                         fontSize: 18.0, fontWeight: FontWeight.bold),
                   ),
@@ -124,7 +126,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                     ),
                   ),
                   Text(
-                    "Dec 12th, 8am",
+                    SelectedAd[0].AvaiableFrom,
                     style: new TextStyle(
                         fontSize: 18.0, fontWeight: FontWeight.bold),
                   ),
@@ -138,7 +140,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                     ),
                   ),
                   Text(
-                    "Dec 18th, 9pm",
+                    SelectedAd[0].AvaiableTill,
                     style: new TextStyle(
                         fontSize: 18.0, fontWeight: FontWeight.bold),
                   ),
@@ -168,8 +170,10 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
           height: 50,
           child: ElevatedButton(
               onPressed: () {
-                //
-                // Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => QRCodePage()),
+                );
               },
               child: Text("Confirm",
                   style: TextStyle(

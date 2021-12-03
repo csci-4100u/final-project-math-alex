@@ -8,6 +8,7 @@ import 'package:material_floating_search_bar/material_floating_search_bar.dart';
 import 'package:park_share/parking_location.dart';
 import 'package:park_share/provider_helper.dart';
 import 'package:provider/src/provider.dart';
+import 'GridView.dart';
 
 class ParkingMapPage extends StatefulWidget {
   @override
@@ -331,7 +332,12 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                           ),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => GridPage()),
+                        );
+                      },
                       child: Text(
                         "Select this Location",
                         textAlign: TextAlign.center,

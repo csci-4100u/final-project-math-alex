@@ -5,8 +5,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'main.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'AdSelected.dart';
+import 'payment.dart';
 
-import 'QRCode.dart';
+List<AdSelected> SelectedAd = [];
 
 class BottomSheetApp extends StatelessWidget {
   String DocumentID;
@@ -110,9 +112,23 @@ class BottomSheetApp extends StatelessWidget {
                             fontSize: 16.0, fontWeight: FontWeight.bold))),
                 InkWell(
                     onTap: () {
+                      SelectedAd.clear();
+                      SelectedAd.add(AdSelected(
+                          DocumentID,
+                          userDocument['Available '],
+                          userDocument['AvalaibleFrom '].toDate().toString(),
+                          userDocument['AvalaibleTill'].toDate().toString(),
+                          userDocument['Cost'].toString(),
+                          userDocument['CostForLong'],
+                          userDocument['ParkingLot'],
+                          userDocument['PhoneNumber'],
+                          userDocument['QRCodeUrl '],
+                          userDocument['Title'],
+                          userDocument['UserComments'],
+                          userDocument['UserPosted']));
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => QRCodePage()),
+                        MaterialPageRoute(builder: (context) => Payment()),
                       );
                     },
                     child: Padding(

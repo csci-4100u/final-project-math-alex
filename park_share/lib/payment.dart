@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'checkout.dart';
+import 'BottomSheet.dart';
 
 class Payment extends StatelessWidget {
   @override
@@ -80,11 +81,10 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                       Container(
                         width: 10,
                       ),
-                      Text(
-                          "Visa                                              "),
-                      // Container(
-                      //   width: 120,
-                      // ),
+                      Text("Visa"
+                          // Container(
+                          //   width: 120,
+                          ),
                       Image.asset(
                         'images/visa.jpg',
                         width: 40,

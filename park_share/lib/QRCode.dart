@@ -16,7 +16,6 @@ class QRCodePage extends StatefulWidget {
 class _QRCodePageState extends State<QRCodePage> {
   String formattedDate =
       DateFormat('yyyy-MM-dd – kk:mm').format(DateTime.now());
-  final GlobalKey globalKey = GlobalKey();
 
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,34 +31,17 @@ class _QRCodePageState extends State<QRCodePage> {
               children: [
                 Text("The QR Code can only be used ONCE"),
                 Image.network(
-                  'https://firebasestorage.googleapis.com/v0/b/finalprojectr.appspot.com/o/Founders%20Lot%202160.0User12?alt=media&token=39b02dbe-f23d-4e21-a096-347ad63b96c8',
+                  SelectedAd[0].QRCodeURL,
                   width: 280.0,
                 ),
                 Text("Date Made On: $formattedDate"),
                 Text("Availability"),
-                Text("From:"),
-                Text("Till:"),
-                Text("Location: "),
-                Text("Notes: "),
-                Text("Contact Number: ")
+                Text("From: ${SelectedAd[0].AvaiableFrom}"),
+                Text("Till: ${SelectedAd[0].AvaiableTill}"),
+                Text("Location: ${SelectedAd[0].ParkingLot}"),
+                Text("Notes: ${SelectedAd[0].UserComments}"),
+                Text("Contact Number: ${SelectedAd[0].PhoneNumber}")
               ]),
         ));
-  }
-
-  Future<void> QRCodeToImage() async {
-    try {
-      RenderRepaintBoundary boundary =
-          globalKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-      final image = await boundary.toImage();
-      final byteData = await image.toByteData(format: ImageByteFormat.png);
-      ;
-      final bytes = byteData!.buffer.asUint8List();
-      final directory = await getApplicationDocumentsDirectory();
-      final file = await new File('${directory.path}/shareqr.png').create();
-      await file.writeAsBytes(bytes);
-      await FireBaseHelper.fbHelper.uploadImage(file, "Test");
-    } catch (e) {
-      print(e.toString());
-    }
   }
 }

@@ -6,8 +6,12 @@ import 'package:park_share/provider_helper.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+
+// DELETE AFTER
+import 'dashboard.dart';
 import 'payment.dart';
 import 'QRCode.dart';
+import 'GridView.dart';
 
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +30,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: Payment(),
+      home: DashboardPage(),
     );
   }
 }
