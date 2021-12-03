@@ -10,9 +10,11 @@ class AccountDetailsPage extends StatefulWidget {
 
 class _AccountDetailsPageState extends State<AccountDetailsPage> {
   List<Profile> profiles = [];
+
   TextEditingController emailController = TextEditingController();
   TextEditingController sidController = TextEditingController();
-  TextEditingController nameController = TextEditingController();
+  TextEditingController fnameController = TextEditingController();
+  TextEditingController lnameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
@@ -74,6 +76,27 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   ),
                 ),
                 Padding(
+                  padding:
+                      const EdgeInsets.only(left: 20.0, right: 20.0, top: 15),
+                  child: TextFormField(
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Required Field';
+                      }
+                      if (value.length != 9) {
+                        return 'Please enter 10 numerical digits';
+                      }
+                      return null;
+                    },
+                    controller: sidController,
+                    decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: 'Phone Number',
+                        hintText: '416-123-4567'),
+                  ),
+                ),
+                Padding(
                   padding: const EdgeInsets.only(
                       left: 20.0, right: 20.0, top: 15, bottom: 0),
                   child: TextFormField(
@@ -83,11 +106,28 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       }
                       return null;
                     },
-                    controller: nameController,
+                    controller: fnameController,
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
-                        labelText: 'Full Name',
-                        hintText: 'John F. Kennedy'),
+                        labelText: 'First Name',
+                        hintText: 'John'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                      left: 20.0, right: 20.0, top: 15, bottom: 0),
+                  child: TextFormField(
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Required Field';
+                      }
+                      return null;
+                    },
+                    controller: lnameController,
+                    decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: 'Last Name',
+                        hintText: 'Doe'),
                   ),
                 ),
                 Padding(
@@ -136,12 +176,13 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Saved')),
+                          const SnackBar(content: Text('Processing Data')),
                         );
 
                         setState(() {
                           profiles.add(Profile(
-                              nameController.toString(),
+                              fnameController.toString(),
+                              lnameController.toString(),
                               emailController.toString(),
                               int.parse(sidController.toString()),
                               passwordController.toString()));
@@ -149,7 +190,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       }
                     },
                     child: const Text(
-                      'Save',
+                      'Continue',
                       style: TextStyle(color: Colors.white, fontSize: 25),
                     ),
                   ),

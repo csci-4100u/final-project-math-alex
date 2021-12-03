@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:park_share/dashboard.dart';
 import 'forgot_password.dart';
 import "registration.dart";
+import 'dashboard.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -97,16 +98,12 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Processing Data')),
+                          const SnackBar(content: Text('Welcome')),
                         );
                         Navigator.push(
                             context,
                             MaterialPageRoute(
                                 builder: (_) => const DashboardPage()));
-                        //Navigator.push(
-                        // context,
-                        // MaterialPageRoute(
-                        //   builder: (_) => const HomePage()));
                       }
                     },
                     child: const Text(
