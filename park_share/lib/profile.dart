@@ -10,7 +10,7 @@ class Profile {
   }
 
   getLastName() {
-    return _fname;
+    return _lname;
   }
 
   getEmail() {
@@ -30,7 +30,7 @@ class Profile {
   }
 
   setLastName(String lname) {
-    _fname = lname;
+    _lname = lname;
   }
 
   setEmail(String email) {
