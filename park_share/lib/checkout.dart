@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
+import 'payment.dart';
 
-void main() {
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
+class Checkout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -26,7 +23,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Payment")),
+      appBar: AppBar(title: Text("Checkout")),
       body: ScaffoldBodyContent(),
     );
   }
@@ -35,16 +32,6 @@ class _MyHomePageState extends State<MyHomePage> {
 class ScaffoldBodyContent extends StatefulWidget {
   @override
   State<ScaffoldBodyContent> createState() => _ScaffoldBodyContentState();
-}
-
-class Checkout {
-  String? Name;
-  String? Lot;
-  String? From;
-  String? To;
-  String? Total;
-
-  Checkout(this.Name, this.Lot, this.From, this.To, this.Total);
 }
 
 class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
@@ -56,16 +43,8 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        //Checkout title
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
-            child: Text(
-              "Checkout",
-              style: new TextStyle(fontSize: 28.0, fontWeight: FontWeight.bold),
-            ),
-          ),
+        SizedBox(
+          height: 45,
         ),
         // container holds checkout summary
         Align(
@@ -84,7 +63,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                 //                         Temp Placeholder data
                 children: [
                   Text(
-                    "This is how much you will be charged",
+                    "This is how much you will be charged.",
                     style: new TextStyle(
                       fontSize: 20.0,
                     ),

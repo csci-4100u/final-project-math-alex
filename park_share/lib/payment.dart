@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
+import 'checkout.dart';
 
-void main() {
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
+class Payment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -255,7 +252,10 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
           height: 50,
           child: ElevatedButton(
               onPressed: () {
-                //
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Checkout()),
+                );
                 // Navigator.pop(context);
               },
               child: Text("Proceed to Checkout",
