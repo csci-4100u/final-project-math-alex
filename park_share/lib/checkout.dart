@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:park_share/QRCode.dart';
 import 'BottomSheet.dart';
 import 'payment.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Checkout extends StatelessWidget {
   @override
@@ -38,6 +40,7 @@ class ScaffoldBodyContent extends StatefulWidget {
 
 class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
   int _selectedCard = 0;
+  final ads = FirebaseFirestore.instance.collection('Ads');
   TextEditingController _controllerone = TextEditingController();
   TextEditingController _controllertwo = TextEditingController();
 
@@ -61,8 +64,6 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(
-                //                         Insert data from checkout instance
-                //                         Temp Placeholder data
                 children: [
                   Text(
                     "This is how much you will be charged.",
@@ -170,6 +171,8 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
           height: 50,
           child: ElevatedButton(
               onPressed: () {
+                ads.doc(SelectedAd[0].DocumentID).update({"Available": false});
+
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => QRCodePage()),

@@ -39,6 +39,8 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
   int _selectedCard = 0;
   TextEditingController _controllerone = TextEditingController();
   TextEditingController _controllertwo = TextEditingController();
+  TextEditingController _controllerthree = TextEditingController();
+  TextEditingController _controllerfour = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -81,10 +83,8 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                       Container(
                         width: 10,
                       ),
-                      Text("Visa"
-                          // Container(
-                          //   width: 120,
-                          ),
+                      Text(
+                          "Visa                                               "),
                       Image.asset(
                         'images/visa.jpg',
                         width: 40,
@@ -114,9 +114,6 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                         width: 10,
                       ),
                       Text("Mastercard                                  "),
-                      // Container(
-                      //   width: 80,
-                      // ),
                       Image.asset(
                         'images/mastercard.png',
                         width: 40,
@@ -166,7 +163,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
         Padding(
           padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
           child: TextField(
-            controller: _controllertwo,
+            controller: _controllerone,
             obscureText: true,
             decoration: InputDecoration(
               border: OutlineInputBorder(),
@@ -201,7 +198,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
               // padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
               padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
               child: TextField(
-                controller: _controllertwo,
+                controller: _controllerthree,
                 obscureText: true,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
@@ -218,7 +215,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             child: Padding(
               padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
               child: TextField(
-                controller: _controllertwo,
+                controller: _controllerfour,
                 obscureText: true,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
