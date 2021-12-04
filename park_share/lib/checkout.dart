@@ -4,32 +4,32 @@ import 'BottomSheet.dart';
 import 'payment.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-class Checkout extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
+class Checkout extends StatefulWidget {
   @override
   _MyHomePageState createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _MyHomePageState extends State<Checkout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Checkout")),
-      body: ScaffoldBodyContent(),
-    );
+        resizeToAvoidBottomInset: false,
+        appBar: AppBar(
+            centerTitle: true,
+            automaticallyImplyLeading: false,
+            title: Text("Checkout",
+                style: GoogleFonts.playfairDisplay(
+                  fontStyle: FontStyle.normal,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 35,
+                  color: Colors.white,
+                ))),
+        body: Container(
+          child: ScaffoldBodyContent(),
+          decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
+        ));
   }
 }
 
@@ -51,6 +51,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
         SizedBox(
           height: 45,
         ),
+
         // container holds checkout summary
         Align(
           alignment: Alignment.center,
@@ -65,86 +66,57 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  Text(
-                    "This is how much you will be charged.",
-                    style: new TextStyle(
-                      fontSize: 20.0,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
                     child: Text(
-                      "Credit Card: ",
-                      style: new TextStyle(
-                        fontSize: 18.0,
+                      "Payment Summary",
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 22,
+                        color: Colors.black,
                       ),
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  Text(
-                    "**********1234",
-                    style: new TextStyle(
-                        fontSize: 18.0, fontWeight: FontWeight.bold),
+                  // SizedBox(
+                  //   height: 10,
+                  // ),
+                  ListTile(
+                    title: Text("Parking Lot: "),
+                    trailing: Text(SelectedAd[0].ParkingLot),
+                    // subtitle: Text("Deducted")
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Amount: ",
-                      style: new TextStyle(
-                        fontSize: 18.0,
+                  ListTile(
+                    title: Text("From"),
+                    subtitle: Text(SelectedAd[0].AvaiableFrom),
+                    // subtitle: Text("Deducted")
+                  ),
+                  ListTile(
+                      title: Text("To"),
+                      subtitle: Text(SelectedAd[0].AvaiableTill)
+                      // subtitle: Text("Deducted")
                       ),
-                    ),
+                  Divider(
+                    thickness: 2,
+                    color: Colors.grey,
+                    indent: 25,
+                    endIndent: 25,
+                    height: 0,
                   ),
-                  Text(
-                    "\$ ${SelectedAd[0].Cost}",
-                    style: new TextStyle(
-                        fontSize: 18.0, fontWeight: FontWeight.bold),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(0, 15, 0, 0),
+                    child: ListTile(
+                        title: Text("CreditCard"),
+                        trailing: Text("**********1234"),
+                        subtitle: Text(
+                          "You will be charged in two days.",
+                        )),
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Parking Lot: ",
-                      style: new TextStyle(
-                        fontSize: 18.0,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    SelectedAd[0].ParkingLot,
-                    style: new TextStyle(
-                        fontSize: 18.0, fontWeight: FontWeight.bold),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "From: ",
-                      style: new TextStyle(
-                        fontSize: 18.0,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    SelectedAd[0].AvaiableFrom,
-                    style: new TextStyle(
-                        fontSize: 18.0, fontWeight: FontWeight.bold),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "To: ",
-                      style: new TextStyle(
-                        fontSize: 18.0,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    SelectedAd[0].AvaiableTill,
-                    style: new TextStyle(
-                        fontSize: 18.0, fontWeight: FontWeight.bold),
-                  ),
+                  ListTile(
+                      title: Text("Total"),
+                      trailing: Text("\$${SelectedAd[0].Cost}"),
+                      subtitle: Text("Including tax.")),
                 ],
               ),
             ),
@@ -152,35 +124,42 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
         ),
         Container(
           margin: EdgeInsets.fromLTRB(0, 20, 0, 10),
-          width: 250,
+          width: 200,
           height: 50,
           child: ElevatedButton(
               style: ElevatedButton.styleFrom(primary: Colors.red),
               onPressed: () {
-                //
-                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Payment()),
+                );
               },
-              child: Text("Back",
-                  style: TextStyle(
-                    fontSize: 18.0,
+              child: Text("Return to Payment",
+                  style: GoogleFonts.playfairDisplay(
+                    fontStyle: FontStyle.normal,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 19,
+                    color: Colors.white,
                   ))),
         ),
         Container(
           margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
-          width: 250,
+          width: 200,
           height: 50,
           child: ElevatedButton(
               onPressed: () {
                 ads.doc(SelectedAd[0].DocumentID).update({"Available": false});
-
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => QRCodePage()),
                 );
               },
               child: Text("Confirm",
-                  style: TextStyle(
-                    fontSize: 18.0,
+                  style: GoogleFonts.playfairDisplay(
+                    fontStyle: FontStyle.normal,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 19,
+                    color: Colors.white,
                   ))),
         ),
       ],

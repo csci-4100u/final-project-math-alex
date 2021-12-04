@@ -1,20 +1,8 @@
 import 'package:flutter/material.dart';
 import 'checkout.dart';
+import 'GridView.dart';
 import 'BottomSheet.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-// class Payment extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       title: 'Flutter Demo',
-//       theme: ThemeData(
-//         primarySwatch: Colors.blue,
-//       ),
-//       home: MyHomePage(),
-//     );
-//   }
-// }
 
 class Payment extends StatefulWidget {
   @override
@@ -27,6 +15,7 @@ class _MyHomePageState extends State<Payment> {
     return Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
+            automaticallyImplyLeading: false,
             centerTitle: true,
             elevation: 5,
             title: Text("Payment",
@@ -60,7 +49,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
     return Column(
       children: <Widget>[
         Padding(
-          padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
+          padding: EdgeInsets.fromLTRB(20, 22, 20, 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -262,12 +251,15 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
           children: [
             Container(
               margin: EdgeInsets.fromLTRB(10, 30, 5, 0),
-              width: 160,
+              width: 165,
               height: 50,
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(primary: Colors.red),
                   onPressed: () {
-                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => GridPage()),
+                    );
                   },
                   child: Text("Back",
                       style: GoogleFonts.playfairDisplay(
@@ -279,7 +271,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             ),
             Container(
               margin: EdgeInsets.fromLTRB(5, 30, 10, 0),
-              width: 160,
+              width: 165,
               height: 50,
               child: ElevatedButton(
                   onPressed: () {
@@ -287,7 +279,6 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                       context,
                       MaterialPageRoute(builder: (context) => Checkout()),
                     );
-                    // Navigator.pop(context);
                   },
                   child: Text("Checkout",
                       style: GoogleFonts.playfairDisplay(
