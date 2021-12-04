@@ -7,6 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'AdSelected.dart';
 import 'payment.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 List<AdSelected> SelectedAd = [];
 
@@ -25,48 +26,41 @@ class BottomSheetApp extends StatelessWidget {
           }
           var userDocument = snapshot.data;
           return Container(
-              height: 400,
-              child: Column(children: [
+              height: 335,
+              child: Column(children: <Widget>[
                 Container(
                   height: 80,
-                  color: Colors.blueAccent,
+                  color: Colors.teal.withOpacity(0.6),
                   child: ListTile(
-                    title: Text(
-                      userDocument['Title'],
-                      style: TextStyle(color: Colors.white, fontSize: 20.0),
-                    ),
-                    subtitle: Text(
-                      "Added by: " + userDocument['UserPosted'],
-                      style: TextStyle(color: Colors.white70, fontSize: 14.0),
-                    ),
-                    trailing: Text(
-                      "Still need to do",
-                      style: TextStyle(color: Colors.white, fontSize: 16.0),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                    height: 35.0,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        IconButton(
+                      title: Text(
+                        userDocument['Title'],
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          color: Colors.white,
+                        ),
+                      ),
+                      subtitle: Text(
+                        "Added by: " + userDocument['UserPosted'],
+                        style: TextStyle(color: Colors.white70, fontSize: 14.0),
+                      ),
+                      trailing: ElevatedButton.icon(
                           onPressed: () {
                             launch("tel://${userDocument['PhoneNumber']}");
                           },
-                          icon: Icon(Icons.call),
-                          color: Colors.blueAccent,
-                          iconSize: 22.0,
-                        ),
-                        Text("Call", style: TextStyle(fontSize: 17.0))
-                      ],
-                    )),
-                Divider(
-                  thickness: 3.5,
+                          icon: Icon(Icons.call, size: 22.0),
+                          label:
+                              Text("Call", style: TextStyle(fontSize: 17.0)))),
                 ),
                 ListTile(
-                  title: Text(userDocument['ParkingLot']),
+                  title: Text(userDocument['ParkingLot'],
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                        color: Colors.black,
+                      )),
                   subtitle: Text("Exxact Address to be placed"),
                   leading: Icon(
                     Icons.location_on,
@@ -86,25 +80,35 @@ class BottomSheetApp extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                    title: Text("Ticket Information"),
+                    title: Text("Ticket Information",
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          color: Colors.black,
+                        )),
                     leading: Icon(
                       Icons.info,
                       color: Colors.blueAccent,
                     ),
                     subtitle: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Available From :" +
+                        children: <Widget>[
+                          Text("From :" +
                               userDocument['AvailableFrom'].toString()),
-                          Text("Available Till :" +
+                          Text("Till :" +
                               userDocument['AvailableTill'].toString()),
                           Text("User Notes: " + userDocument['UserComments']),
                         ]),
                     trailing: Text(
                         "\$\ ${userDocument['Cost'].toString()} / ${userDocument['CostForLong']}",
-                        style: TextStyle(
-                            fontSize: 16.0, fontWeight: FontWeight.bold))),
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          color: Colors.black,
+                        ))),
                 InkWell(
                     onTap: () {
                       SelectedAd.clear();
@@ -127,16 +131,20 @@ class BottomSheetApp extends StatelessWidget {
                       );
                     },
                     child: Padding(
-                        padding: EdgeInsets.only(top: 5.0),
+                        padding: EdgeInsets.only(top: 10.0),
                         child: Container(
-                            height: 45,
+                            height: 40,
                             child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text("Purchase",
-                                      style: TextStyle(
-                                          color: Colors.black, fontSize: 18.0)),
+                                      style: GoogleFonts.playfairDisplay(
+                                        fontStyle: FontStyle.normal,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 21,
+                                        color: Colors.black,
+                                      )),
                                   Icon(Icons.payment, size: 30.0)
                                 ]),
                             decoration: BoxDecoration(color: Colors.black12))))

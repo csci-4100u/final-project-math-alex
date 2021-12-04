@@ -4,6 +4,7 @@ import 'BottomSheet.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'parking_location.dart';
 
 final ads = FirebaseFirestore.instance.collection('Ads');
 int selectedIndex = -1;
@@ -16,6 +17,8 @@ class GridPage extends StatelessWidget {
         appBar: AppBar(
             backgroundColor: Colors.teal,
             centerTitle: true,
+            automaticallyImplyLeading: false,
+            elevation: 5,
             title: ScaffoldWidgets()),
         body: Container(
             child: GridViewBuilder(),
@@ -35,7 +38,7 @@ class ScaffoldWidgets extends StatelessWidget {
               color: Colors.white,
             )),
         subtitle: Text(
-          "Ads thats are currently available",
+          "Click on the Ad to get more details",
           style: GoogleFonts.playfairDisplay(
             fontStyle: FontStyle.italic,
             fontSize: 12,
@@ -61,6 +64,7 @@ class GridViewBuilder extends StatefulWidget {
 }
 
 class _GridViewBuilderState extends State<GridViewBuilder> {
+  bool isHover = false;
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
@@ -70,10 +74,10 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
         if (!snapshot.hasData) {
           return Center(child: const Text('Loading events...'));
         }
-        return GridView.builder(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-            ),
+        return ListView.builder(
+            // gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            //   crossAxisCount: 2,
+            // ),
             padding: const EdgeInsets.all(5),
             itemCount: snapshot.data.docs.length,
             itemBuilder: (BuildContext ctx, index) {
@@ -119,62 +123,76 @@ class GridViewInformation extends StatelessWidget {
       this.CostPerPeriod, this.index);
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(5),
-      child: Ink.image(
-          fit: BoxFit.cover,
-          image: NetworkImage(
-              "https://cdn.pixabay.com/photo/2018/01/14/23/12/nature-3082832__340.jpg"),
-          child: Container(
-            decoration: BoxDecoration(
-              color: index == selectedIndex
-                  ? Colors.white.withOpacity(0.4)
-                  : Colors.black.withOpacity(0.2),
+      padding: EdgeInsets.all(10),
+      child: Container(
+        height: 80,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          // color: index == selectedIndex ? Colors.white : Colors.black,
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5),
+              spreadRadius: 2,
+              blurRadius: 5,
+              offset: Offset(0, 3), // changes position of shadow
             ),
-            child: Center(
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                  Text(
-                    AdTitle,
+          ],
+        ),
+        child: Center(
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+              Expanded(
+                flex: 4,
+                child: Text(AdTitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        fontSize: 20.0),
-                  ),
-                  Padding(
-                      padding: EdgeInsets.only(top: 10.0),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.money,
-                              color: Colors.yellow,
-                              size: 20.0,
-                            ),
-                            Text("\$\ ${Cost} / ${CostPerPeriod}",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 14.0)),
-                          ])),
-                  Padding(
-                      padding: EdgeInsets.only(top: 10.0),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.person,
-                              color: Colors.yellow,
-                              size: 20.0,
-                            ),
-                            Text(
-                              adPostedUser,
-                              style: TextStyle(
-                                  color: Colors.white, fontSize: 16.0),
-                            ),
-                          ])),
-                ])),
-          )),
+                    style: GoogleFonts.playfairDisplay(
+                      fontStyle: FontStyle.normal,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 19,
+                      color: Colors.black,
+                    )),
+              ),
+              Expanded(
+                  flex: 3,
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.money,
+                          color: Colors.orange,
+                          size: 25.0,
+                        ),
+                        Text("\$\ ${Cost} / ${CostPerPeriod}",
+                            style: GoogleFonts.playfairDisplay(
+                              fontStyle: FontStyle.normal,
+                              fontSize: 15,
+                              color: Colors.black,
+                            )),
+                      ])),
+              Expanded(
+                  flex: 3,
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.person,
+                          color: Colors.orange,
+                          size: 25.0,
+                        ),
+                        Text(
+                          adPostedUser,
+                          style: GoogleFonts.playfairDisplay(
+                            fontStyle: FontStyle.normal,
+                            fontSize: 15,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ])),
+            ])),
+      ),
     );
   }
 }
