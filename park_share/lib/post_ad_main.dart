@@ -38,9 +38,6 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
       ),
       home: Scaffold(
         appBar: AppBar(
-                  leading: const BackButton(
-                    color: Colors.amber,
-                  ),
                   backgroundColor: Colors.teal,
                   centerTitle: true,
                   title: Text("PARK IT",
@@ -125,6 +122,15 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
       }
     });
   }
+
+  void _navigateToDashboard(BuildContext context) {
+    Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const DashboardPage(),
+                    ),
+                  ); 
+    }
 }
 
 class Keys {
@@ -485,42 +491,33 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   // If the form is valid, display a snackbar. In the real world,
                   // you'd often call a server or save the information in a database.
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Processing Data')),
+                    const SnackBar(content: Text('Posting Ad')),
                   );
+                  setState(() {
+
+                    QRCodeToImage(
+                        selectedLot.toString() + rateinput.text + userID);
+
+                    print(FireBaseHelper.fbHelper.QRCodeLink);
+
+                    FireBaseHelper.fbHelper.postAd(
+                        selectedLot.toString(),
+                        titleinput.text,
+                        noteinput.text,
+                        phoneinput.text,
+                        selectedRentalType.toString(),
+                        userID,
+                        dateinput1.text + " " + timeinput1.text,
+                        dateinput2.text + " " + timeinput2.text,
+                        FireBaseHelper.fbHelper.QRCodeLink,
+                        double.parse(rateinput.text));
+                    
+                    ad_post_formKey.currentState!.reset();
+                    _clearForm();
+                  });
+
                 }
-                setState(() {
-                  /**
-                  InputedData = ("ParkingLot: " +
-                      selectedLot.toString() +
-                      "\n" +
-                      "RentalPrice: " +
-                      rateinput.text +
-                      "\n" +
-                      "UserPosted: " +
-                      userID +
-                      "\n" +
-                      "Avaliable till: " +
-                      dateinput2.text +
-                      " " +
-                      timeinput2.text);
-                  **/
-                  QRCodeToImage(
-                      selectedLot.toString() + rateinput.text + userID);
-
-                  print(FireBaseHelper.fbHelper.QRCodeLink);
-
-                  FireBaseHelper.fbHelper.postAd(
-                      selectedLot.toString(),
-                      titleinput.text,
-                      noteinput.text,
-                      phoneinput.text,
-                      selectedRentalType.toString(),
-                      userID,
-                      dateinput1.text + " " + timeinput1.text,
-                      dateinput2.text + " " + timeinput2.text,
-                      FireBaseHelper.fbHelper.QRCodeLink,
-                      double.parse(rateinput.text));
-                });
+                
 
                 //Navigator.pop(context);
               },
@@ -570,6 +567,17 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             //.substring(0, 11); // truncating time components
       });
     }
+  }
+
+  void _clearForm() {
+    dateinput1.clear();
+    dateinput2.clear();
+    timeinput1.clear();
+    timeinput2.clear();
+    rateinput.clear();
+    titleinput.clear();
+    noteinput.clear();
+    phoneinput.clear();
   }
 
 
