@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:page_transition/page_transition.dart';
+import 'package:park_share/GridView.dart';
 import 'package:park_share/dashboard.dart';
+import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_helper.dart';
-import 'dart:math' as math;
 import 'package:qr_flutter/qr_flutter.dart';
+import 'account_details.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:path_provider/path_provider.dart';
@@ -25,27 +29,31 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.teal,
         visualDensity: VisualDensity.adaptivePlatformDensity,
+        textTheme: GoogleFonts.playfairDisplayTextTheme(
+          Theme.of(context).textTheme,
+        ),
+        //fontFamily: 
       ),
       home: Scaffold(
         appBar: AppBar(
-            leading: const BackButton(
-              color: Colors.black,
-            ),
-            backgroundColor: Colors.white,
-            centerTitle: true,
-            title:
-                Text(widget.pageTitle, style: TextStyle(color: Colors.black)),
-            actions: <Widget>[
-              IconButton(
-                onPressed: () {
-                  //Navigator.pushNamed(context, '/map');
-                },
-                icon: Icon(Icons.map_outlined),
-              ),
-            ]),
-        body: PostAdWidget(),
+                  leading: const BackButton(
+                    color: Colors.amber,
+                  ),
+                  backgroundColor: Colors.teal,
+                  centerTitle: true,
+                  title: Text("PARK IT",
+                  style: GoogleFonts.playfairDisplay(
+                    fontStyle: FontStyle.normal,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 35,
+                    color: Colors.white,
+                  )),
+                ),
+        body: Container(
+          child: PostAdWidget(),
+          decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),),        
         bottomNavigationBar: BottomNavigationBar(
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
@@ -98,8 +106,23 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
           );
         });
       }
-      if (index == 1) {}
+      if (index == 1) {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => GridPage(),
+            ),
+          );
+      }
       //if(index == 2) Navigator.pushNamed(context, '/post_ad_main');
+      if (index == 3) {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AccountDetailsPage(),
+            ),
+          );
+      }
     });
   }
 }
@@ -120,6 +143,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   // final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   String dropdownValue = "Founders Lot 1";
   String? selectedLot;
+  String? selectedRentalType;
   String InputedData = "";
   DateTime selectedDate = DateTime.now();
   String _selectedTime = "";
@@ -135,6 +159,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   TextEditingController rateinput = TextEditingController();
   TextEditingController titleinput = TextEditingController();
   TextEditingController noteinput = TextEditingController();
+  TextEditingController phoneinput = TextEditingController();
 
 
   //List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
@@ -163,13 +188,20 @@ class _PostAdWidgetState extends State<PostAdWidget> {
         children: <Widget>[
           Container(
               padding: const EdgeInsets.fromLTRB(0.0, 20.0, 0.0, 10.0),
-              child: const Text(
+              child: Text(
                 "POST AD",
-              )),
+                style: GoogleFonts.playfairDisplay(
+                      fontStyle: FontStyle.normal,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 25,
+                      color: Colors.black,),),                    
+          ),   
           //const Text("LOCATION", textAlign: TextAlign.left,),
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: DropdownButtonFormField(
+                focusColor: Colors.amber,
+
                 decoration: InputDecoration(
                   label: const Text("LOCATION"),
                   enabledBorder: OutlineInputBorder(
@@ -183,8 +215,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   filled: true,
                   fillColor: Colors.white,
                 ),
-                validator: (value) => value == null ? "Select a country" : null,
-                dropdownColor: Colors.white,
+                validator: (value) => value == null ? "Select a lot" : null,
+                dropdownColor: Colors.white.withOpacity(0.9),
                 value: selectedLot,
                 onChanged: (String? newValue) {
                   setState(() {
@@ -199,6 +231,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               controller: titleinput,
               decoration: const InputDecoration(
                 //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("TITLE"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -215,9 +249,30 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: TextFormField(
+              controller: phoneinput,
+              decoration: const InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+                label: Text("PHONE NUMBER"),
+                border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                hintText: 'Enter your contact number',
+              ),
+              validator: (String? value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter a valid telephone number';
+                }
+                return null;
+              },
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: TextFormField(
               controller: noteinput,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("NOTE"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -240,7 +295,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
               controller: dateinput1,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("FROM DATE"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -276,7 +332,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
               controller: timeinput1,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("FROM TIME"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -299,7 +356,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
               controller: dateinput2,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("TILL DATE"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -336,7 +394,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
               controller: timeinput2,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("TILL TIME"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -352,6 +411,35 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: DropdownButtonFormField(
+                decoration: InputDecoration(
+                  label: const Text("Rent by"),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: const BorderSide(color: Colors.grey, width: 2),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: const BorderSide(color: Colors.white, width: 2),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                ),
+                validator: (value) => value == null ? "Select a rent type" : null,
+                dropdownColor: Colors.white.withOpacity(0.9),
+                value: selectedRentalType,
+                onChanged: (String? newValue) {
+                  setState(() {
+                    selectedRentalType = newValue!;
+                  });
+                },
+                items: const [
+                  DropdownMenuItem(child: Text("Daily"), value: "day"),
+                  DropdownMenuItem(child: Text("Hourly"), value: "hour"),
+                ]),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: TextFormField(
               onEditingComplete: () {
                 rateinput.text = RentalRateFormatter.formatRate(rateinput.text);
@@ -359,7 +447,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               controller: rateinput,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
                 label: Text("RENTAL RATE (\$)"),
                 border: OutlineInputBorder(),
                 floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -388,7 +477,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             child: ElevatedButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all<Color>(Colors.black)),
+                      MaterialStateProperty.all<Color>(Colors.teal)),
               onPressed: () {
                 print("POST AD button clicked");
 
@@ -413,6 +502,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                       selectedLot.toString(),
                       titleinput.text,
                       noteinput.text,
+                      phoneinput.text,
+                      selectedRentalType.toString(),
                       userID,
                       dateinput1.text + " " + timeinput1.text,
                       dateinput2.text + " " + timeinput2.text,
@@ -424,7 +515,10 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
               child: const Text(
                 '            POST AD            ',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold),
+                
               ),
             ),
           ),
