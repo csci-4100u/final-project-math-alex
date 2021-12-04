@@ -4,6 +4,8 @@ import 'forgot_password.dart';
 import "registration.dart";
 import 'dashboard.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'account_handler.dart';
+import 'profile.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -69,6 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                         }
                         return null;
                       },
+                      controller: emailController,
                       decoration: const InputDecoration(
                           border: OutlineInputBorder(),
                           filled: true,
@@ -87,6 +90,7 @@ class _LoginPageState extends State<LoginPage> {
                         }
                         return null;
                       },
+                      controller: passwordController,
                       obscureText: true,
                       decoration: const InputDecoration(
                           border: OutlineInputBorder(),
@@ -105,7 +109,7 @@ class _LoginPageState extends State<LoginPage> {
                             MaterialPageRoute(
                                 builder: (_) => const ForgotPasswordPage()));
                       },
-                      child: Text(
+                      child: const Text(
                         'Forgot Password?',
                       ),
                     ),
@@ -117,15 +121,31 @@ class _LoginPageState extends State<LoginPage> {
                         color: Colors.blue,
                         borderRadius: BorderRadius.circular(5)),
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
+                        bool verification = await AccountHandler.accountHandler
+                            .loginCheck(emailController.text.toString(),
+                                passwordController.text.toString());
                         if (_formKey.currentState!.validate()) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Welcome')),
-                          );
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const DashboardPage()));
+                          if (verification == true) {
+                            print(verification);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Welcome')),
+                            );
+                            Profile currentProfile = await AccountHandler
+                                .accountHandler
+                                .getUser(emailController.text.toString());
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => DashboardPage()));
+                          } else if (verification == false) {
+                            print(verification);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content:
+                                      Text('Error: Incorrect Credentials')),
+                            );
+                          }
                         }
                       },
                       child: Text('Login',
@@ -142,7 +162,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   Row(
                     children: [
-                      Text(
+                      const Text(
                         'New User?',
                       ),
                       TextButton(
@@ -152,7 +172,7 @@ class _LoginPageState extends State<LoginPage> {
                               MaterialPageRoute(
                                   builder: (_) => RegisterPage()));
                         },
-                        child: Text(
+                        child: const Text(
                           'Create Account',
                         ),
                       ),

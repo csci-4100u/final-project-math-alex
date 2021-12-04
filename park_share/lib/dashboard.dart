@@ -3,9 +3,11 @@ import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
 import 'package:park_share/account_details.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'profile.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({Key? key}) : super(key: key);
+  final Profile? profile;
+  const DashboardPage({Key? key, @required this.profile}) : super(key: key);
 
   @override
   _DashboardPageState createState() => _DashboardPageState();

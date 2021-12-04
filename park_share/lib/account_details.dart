@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'profile.dart';
 
 class AccountDetailsPage extends StatefulWidget {
-  const AccountDetailsPage({Key? key}) : super(key: key);
+  final Profile? profile;
+  const AccountDetailsPage({Key? key, this.profile}) : super(key: key);
 
   @override
   _AccountDetailsPageState createState() => _AccountDetailsPageState();
 }
 
 class _AccountDetailsPageState extends State<AccountDetailsPage> {
-  List<Profile> profiles = [];
-
   TextEditingController emailController = TextEditingController();
   TextEditingController sidController = TextEditingController();
+  TextEditingController pController = TextEditingController();
   TextEditingController fnameController = TextEditingController();
   TextEditingController lnameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -48,6 +48,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: emailController,
+                    initialValue: widget.profile?.getEmail(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Email',
@@ -69,6 +70,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: sidController,
+                    initialValue: widget.profile?.getSid(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Student Number',
@@ -89,11 +91,12 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       }
                       return null;
                     },
-                    controller: sidController,
+                    controller: pController,
+                    initialValue: widget.profile?.getPhoneNumber(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Phone Number',
-                        hintText: '416-123-4567'),
+                        hintText: '4161234567'),
                   ),
                 ),
                 Padding(
@@ -107,6 +110,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: fnameController,
+                    initialValue: widget.profile?.getFirstName(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'First Name',
@@ -124,6 +128,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: lnameController,
+                    initialValue: widget.profile?.getLastName(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Last Name',
@@ -159,6 +164,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: passwordController,
+                    initialValue: widget.profile?.getPassword(),
                     obscureText: true,
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
@@ -179,14 +185,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                           const SnackBar(content: Text('Processing Data')),
                         );
 
-                        setState(() {
-                          profiles.add(Profile(
-                              fnameController.toString(),
-                              lnameController.toString(),
-                              emailController.toString(),
-                              int.parse(sidController.toString()),
-                              passwordController.toString()));
-                        });
+                        setState(() {});
                       }
                     },
                     child: const Text(

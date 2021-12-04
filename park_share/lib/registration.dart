@@ -13,6 +13,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   TextEditingController emailController = TextEditingController();
   TextEditingController sidController = TextEditingController();
+  TextEditingController pController = TextEditingController();
   TextEditingController fnameController = TextEditingController();
   TextEditingController lnameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -96,7 +97,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       }
                       return null;
                     },
-                    controller: sidController,
+                    controller: pController,
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Phone Number',
@@ -191,7 +192,8 @@ class _RegisterPageState extends State<RegisterPage> {
                               fnameController.toString(),
                               lnameController.toString(),
                               emailController.toString(),
-                              int.parse(sidController.toString()),
+                              sidController.toString(),
+                              pController.toString(),
                               passwordController.toString()));
                         });
                       }
