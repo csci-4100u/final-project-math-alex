@@ -127,7 +127,6 @@ class _LoginPageState extends State<LoginPage> {
                                 passwordController.text.toString());
                         if (_formKey.currentState!.validate()) {
                           if (verification == true) {
-                            print(verification);
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text('Welcome')),
                             );
@@ -139,7 +138,6 @@ class _LoginPageState extends State<LoginPage> {
                                 MaterialPageRoute(
                                     builder: (_) => DashboardPage()));
                           } else if (verification == false) {
-                            print(verification);
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                   content:

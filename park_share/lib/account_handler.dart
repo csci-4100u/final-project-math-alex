@@ -60,16 +60,13 @@ class AccountHandler {
   }
 
   Future<bool> loginCheck(String email, String password) async {
-    users.where('Email', isEqualTo: email).get().then((event) {
+    bool check = false;
+    await users.where('Email', isEqualTo: email).get().then((event) {
       Map<String, dynamic> documentData = event.docs.single.data();
       if (documentData["Password"] == password) {
-        print("true");
-        return true;
-      } else {
-        print("false");
-        return false;
+        check = true;
       }
-    });
-    return false;
+    }).catchError((error) => print("Failed to authenticate: $error"));
+    return check;
   }
 }
