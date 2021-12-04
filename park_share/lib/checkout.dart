@@ -79,24 +79,17 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  // SizedBox(
-                  //   height: 10,
-                  // ),
                   ListTile(
                     title: Text("Parking Lot: "),
                     trailing: Text(SelectedAd[0].ParkingLot),
-                    // subtitle: Text("Deducted")
                   ),
                   ListTile(
                     title: Text("From"),
                     subtitle: Text(SelectedAd[0].AvaiableFrom),
-                    // subtitle: Text("Deducted")
                   ),
                   ListTile(
                       title: Text("To"),
-                      subtitle: Text(SelectedAd[0].AvaiableTill)
-                      // subtitle: Text("Deducted")
-                      ),
+                      subtitle: Text(SelectedAd[0].AvaiableTill)),
                   Divider(
                     thickness: 2,
                     color: Colors.grey,
@@ -122,45 +115,52 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             ),
           ),
         ),
-        Container(
-          margin: EdgeInsets.fromLTRB(0, 20, 0, 10),
-          width: 200,
-          height: 50,
-          child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.red),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => Payment()),
-                );
-              },
-              child: Text("Return to Payment",
-                  style: GoogleFonts.playfairDisplay(
-                    fontStyle: FontStyle.normal,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 19,
-                    color: Colors.white,
-                  ))),
-        ),
-        Container(
-          margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
-          width: 200,
-          height: 50,
-          child: ElevatedButton(
-              onPressed: () {
-                ads.doc(SelectedAd[0].DocumentID).update({"Available": false});
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => QRCodePage()),
-                );
-              },
-              child: Text("Confirm",
-                  style: GoogleFonts.playfairDisplay(
-                    fontStyle: FontStyle.normal,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 19,
-                    color: Colors.white,
-                  ))),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              margin: EdgeInsets.fromLTRB(0, 15, 5, 10),
+              width: 150,
+              height: 55,
+              child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(primary: Colors.red),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Payment()),
+                    );
+                  },
+                  child: Text("Back",
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 19,
+                        color: Colors.white,
+                      ))),
+            ),
+            Container(
+              margin: EdgeInsets.fromLTRB(5, 15, 0, 10),
+              width: 150,
+              height: 55,
+              child: ElevatedButton(
+                  onPressed: () {
+                    ads
+                        .doc(SelectedAd[0].DocumentID)
+                        .update({"Available": false});
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => QRCodePage()),
+                    );
+                  },
+                  child: Text("Confirm",
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 19,
+                        color: Colors.white,
+                      ))),
+            ),
+          ],
         ),
       ],
     );
