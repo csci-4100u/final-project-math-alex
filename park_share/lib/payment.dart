@@ -54,7 +54,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
       child: Column(
         children: <Widget>[
           Padding(
-            padding: EdgeInsets.fromLTRB(20, 22, 20, 8),
+            padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -178,10 +178,10 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             padding: EdgeInsets.fromLTRB(30, 20, 30, 00),
             child: TextFormField(
               inputFormatters: [
-                new LengthLimitingTextInputFormatter(8),
+                new LengthLimitingTextInputFormatter(16),
               ],
               validator: (value) {
-                if (value == null || value.isEmpty || value.length < 7) {
+                if (value == null || value.isEmpty || value.length < 16) {
                   return 'Required Field';
                 }
                 return null;

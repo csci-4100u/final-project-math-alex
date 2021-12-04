@@ -90,8 +90,8 @@ class _CheckoutState extends State<Checkout> {
                           padding: EdgeInsets.fromLTRB(0, 15, 0, 0),
                           child: ListTile(
                               title: Text("Credit Card"),
-                              trailing:
-                                  Text("******${widget.card.substring(8 - 2)}"),
+                              trailing: Text(
+                                  "************${widget.card.substring(16 - 4)}"),
                               subtitle: Text(
                                 "You will be charged in two days.",
                               )),
