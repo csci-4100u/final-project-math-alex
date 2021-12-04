@@ -4,7 +4,9 @@ import 'BottomSheet.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'parking_location.dart';
+import 'package:page_transition/page_transition.dart';
+// import 'parking_location.dart';
+import 'parking_map.dart';
 
 final ads = FirebaseFirestore.instance.collection('Ads');
 int selectedIndex = -1;
@@ -49,7 +51,14 @@ class ScaffoldWidgets extends StatelessWidget {
             radius: 20,
             backgroundColor: Colors.white,
             child: IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    PageTransition(
+                      type: PageTransitionType.fade,
+                      child: ParkingMapPage(),
+                    ));
+              },
               icon: const Icon(Icons.map),
               color: Colors.orange,
             )));

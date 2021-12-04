@@ -8,6 +8,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'AdSelected.dart';
 import 'payment.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:page_transition/page_transition.dart';
 
 List<AdSelected> SelectedAd = [];
 
@@ -127,7 +128,12 @@ class BottomSheetApp extends StatelessWidget {
                           userDocument['UserPosted']));
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => Payment()),
+                        PageTransition(
+                          type: PageTransitionType.fade,
+                          child: Payment(),
+                        ),
+
+                        // MaterialPageRoute(builder: (context) => Payment()),
                       );
                     },
                     child: Padding(

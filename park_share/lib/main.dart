@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'PARK IT',
       theme: ThemeData(primarySwatch: Colors.teal),
-      home: GridPage(),
+      home: DashboardPage(),
     );
   }
 }
