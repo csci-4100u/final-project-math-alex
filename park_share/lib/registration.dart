@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'profile.dart';
+import 'account_handler.dart';
+import 'dashboard.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({Key? key}) : super(key: key);
@@ -92,7 +94,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       if (value == null || value.isEmpty) {
                         return 'Required Field';
                       }
-                      if (value.length != 9) {
+                      if (value.length != 10) {
                         return 'Please enter 10 numerical digits';
                       }
                       return null;
@@ -181,21 +183,36 @@ class _RegisterPageState extends State<RegisterPage> {
                       color: Colors.blue,
                       borderRadius: BorderRadius.circular(5)),
                   child: ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       if (_formKey.currentState!.validate()) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Processing Data')),
-                        );
+                        bool hasAccount = await AccountHandler.accountHandler
+                            .hasAccount(emailController.text.toString(),
+                                sidController.text.toString());
+                        if (hasAccount) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text(
+                                    'This Email/Student ID is already registered')),
+                          );
+                        } else {
+                          setState(() {
+                            AccountHandler.accountHandler.addUser(
+                                fnameController.text.toString(),
+                                lnameController.text.toString(),
+                                emailController.text.toString(),
+                                sidController.text.toString(),
+                                pController.text.toString(),
+                                passwordController.text.toString());
 
-                        setState(() {
-                          profiles.add(Profile(
-                              fnameController.toString(),
-                              lnameController.toString(),
-                              emailController.toString(),
-                              sidController.toString(),
-                              pController.toString(),
-                              passwordController.toString()));
-                        });
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => DashboardPage()));
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Welcome')),
+                          );
+                        }
                       }
                     },
                     child: const Text(

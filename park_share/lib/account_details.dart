@@ -17,6 +17,17 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
   TextEditingController lnameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
+  @override
+  void initState() {
+    emailController.text = widget.profile?.getEmail();
+    fnameController.text = widget.profile?.getFirstName();
+    lnameController.text = widget.profile?.getLastName();
+    passwordController.text = widget.profile?.getPassword();
+    pController.text = widget.profile?.getPhoneNumber();
+    sidController.text = widget.profile?.getSid();
+    return super.initState();
+  }
+
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -48,7 +59,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: emailController,
-                    initialValue: widget.profile?.getEmail(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Email',
@@ -70,7 +80,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: sidController,
-                    initialValue: widget.profile?.getSid(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Student Number',
@@ -92,7 +101,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: pController,
-                    initialValue: widget.profile?.getPhoneNumber(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Phone Number',
@@ -110,7 +118,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: fnameController,
-                    initialValue: widget.profile?.getFirstName(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'First Name',
@@ -128,7 +135,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: lnameController,
-                    initialValue: widget.profile?.getLastName(),
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                         labelText: 'Last Name',
@@ -164,7 +170,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       return null;
                     },
                     controller: passwordController,
-                    initialValue: widget.profile?.getPassword(),
                     obscureText: true,
                     decoration: const InputDecoration(
                         border: OutlineInputBorder(),
@@ -182,14 +187,14 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Processing Data')),
+                          const SnackBar(content: Text('Saved')),
                         );
 
                         setState(() {});
                       }
                     },
                     child: const Text(
-                      'Continue',
+                      'Save',
                       style: TextStyle(color: Colors.white, fontSize: 25),
                     ),
                   ),

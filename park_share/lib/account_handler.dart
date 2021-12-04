@@ -69,4 +69,25 @@ class AccountHandler {
     }).catchError((error) => print("Failed to authenticate: $error"));
     return check;
   }
+
+  Future<bool> hasAccount(String email, String sid) async {
+    bool checkEmail = false;
+    bool checkSid = false;
+
+    await users.where('Email', isEqualTo: email).get().then((event) {
+      Map<String, dynamic> documentData = event.docs.single.data();
+      if (documentData["Email"] == email) {
+        checkEmail = true;
+      }
+    }).catchError((error) => print("Failed to authenticate: $error"));
+
+    await users.where('StudentID', isEqualTo: sid).get().then((event) {
+      Map<String, dynamic> documentData = event.docs.single.data();
+      if (documentData["StudentID"] == email) {
+        checkSid = true;
+      }
+    }).catchError((error) => print("Failed to authenticate: $error"));
+
+    return checkEmail || checkSid;
+  }
 }

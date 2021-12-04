@@ -31,7 +31,9 @@ class _DashboardPageState extends State<DashboardPage> {
             )),
       ),
       body: Container(
-        child: DashboardWidget(),
+        child: DashboardWidget(
+          profile: widget.profile,
+        ),
         decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
       ),
     );
@@ -39,7 +41,8 @@ class _DashboardPageState extends State<DashboardPage> {
 }
 
 class DashboardWidget extends StatefulWidget {
-  const DashboardWidget({Key? key}) : super(key: key);
+  final Profile? profile;
+  const DashboardWidget({Key? key, this.profile}) : super(key: key);
 
   @override
   _DashboardWidgetState createState() => _DashboardWidgetState();
@@ -48,7 +51,7 @@ class DashboardWidget extends StatefulWidget {
 class _DashboardWidgetState extends State<DashboardWidget> {
   int _selectedIndex = 0;
   String space = "          ";
-  String userName = "user";
+  String userName = "User";
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +62,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
             alignment: Alignment.center,
             padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 20.0),
             child: ListTile(
-                title: Text("  Welcome " + userName + "!",
+                title: Text("  Welcome " + widget.profile?.getFirstName() + "!",
                     style: GoogleFonts.playfairDisplay(
                       fontStyle: FontStyle.normal,
                       fontWeight: FontWeight.bold,
@@ -195,7 +198,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => AccountDetailsPage(),
+            builder: (context) => AccountDetailsPage(profile: widget.profile),
           ),
         );
       }

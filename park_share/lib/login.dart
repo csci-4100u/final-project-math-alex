@@ -136,7 +136,9 @@ class _LoginPageState extends State<LoginPage> {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (_) => DashboardPage()));
+                                  builder: (context) =>
+                                      DashboardPage(profile: currentProfile),
+                                ));
                           } else if (verification == false) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
