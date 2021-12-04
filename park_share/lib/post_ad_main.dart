@@ -140,7 +140,7 @@ class PostAdWidget extends StatefulWidget {
 }
 
 class _PostAdWidgetState extends State<PostAdWidget> {
-  // final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> ad_post_formKey = GlobalKey<FormState>();
   String dropdownValue = "Founders Lot 1";
   String? selectedLot;
   String? selectedRentalType;
@@ -182,7 +182,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: Form(
-      key: Keys.formkey,
+      key: ad_post_formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
@@ -479,9 +479,17 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   backgroundColor:
                       MaterialStateProperty.all<Color>(Colors.teal)),
               onPressed: () {
-                print("POST AD button clicked");
-
+                //print("POST AD button clicked");
+                // Validate returns true if the form is valid, or false otherwise.
+                if (ad_post_formKey.currentState!.validate()) {
+                  // If the form is valid, display a snackbar. In the real world,
+                  // you'd often call a server or save the information in a database.
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Processing Data')),
+                  );
+                }
                 setState(() {
+                  /**
                   InputedData = ("ParkingLot: " +
                       selectedLot.toString() +
                       "\n" +
@@ -495,9 +503,12 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                       dateinput2.text +
                       " " +
                       timeinput2.text);
+                  **/
                   QRCodeToImage(
                       selectedLot.toString() + rateinput.text + userID);
+
                   print(FireBaseHelper.fbHelper.QRCodeLink);
+
                   FireBaseHelper.fbHelper.postAd(
                       selectedLot.toString(),
                       titleinput.text,
