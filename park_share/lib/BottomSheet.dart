@@ -40,8 +40,7 @@ class BottomSheetApp extends StatelessWidget {
                       style: TextStyle(color: Colors.white70, fontSize: 14.0),
                     ),
                     trailing: Text(
-                      avaliableInDays(
-                          userDocument['AvalaibleFrom'].toDate().toString()),
+                      "Still need to do",
                       style: TextStyle(color: Colors.white, fontSize: 16.0),
                     ),
                   ),
@@ -97,13 +96,9 @@ class BottomSheetApp extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text("Available From :" +
-                              userDocument['AvalaibleFrom']
-                                  .toDate()
-                                  .toString()),
+                              userDocument['AvailableFrom'].toString()),
                           Text("Available Till :" +
-                              userDocument['AvalaibleTill']
-                                  .toDate()
-                                  .toString()),
+                              userDocument['AvailableTill'].toString()),
                           Text("User Notes: " + userDocument['UserComments']),
                         ]),
                     trailing: Text(
@@ -116,8 +111,8 @@ class BottomSheetApp extends StatelessWidget {
                       SelectedAd.add(AdSelected(
                           DocumentID,
                           userDocument['Available'],
-                          userDocument['AvalaibleFrom'].toDate().toString(),
-                          userDocument['AvalaibleTill'].toDate().toString(),
+                          userDocument['AvailableFrom'],
+                          userDocument['AvailableTill'],
                           userDocument['Cost'].toString(),
                           userDocument['CostForLong'],
                           userDocument['ParkingLot'],

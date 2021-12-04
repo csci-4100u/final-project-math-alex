@@ -1,9 +1,9 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'BottomSheet.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 final ads = FirebaseFirestore.instance.collection('Ads');
 int selectedIndex = -1;
@@ -13,28 +13,42 @@ class GridPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(backgroundColor: Colors.blue, title: ScaffoldWidgets()),
-        body: GridViewBuilder());
+        appBar: AppBar(
+            backgroundColor: Colors.teal,
+            centerTitle: true,
+            title: ScaffoldWidgets()),
+        body: Container(
+            child: GridViewBuilder(),
+            decoration:
+                new BoxDecoration(color: Colors.teal.withOpacity(0.1))));
   }
 }
 
 class ScaffoldWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
-    return Center(
-        child: ListTile(
-            title: Text(ParkingLot,
-                style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 17)),
-            subtitle: Text(
-              "Ads thats are currently available",
-              style: TextStyle(color: Colors.black),
-            ),
-            trailing: IconButton(
+    return ListTile(
+        title: Text(ParkingLot,
+            style: GoogleFonts.playfairDisplay(
+              fontStyle: FontStyle.normal,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              color: Colors.white,
+            )),
+        subtitle: Text(
+          "Ads thats are currently available",
+          style: GoogleFonts.playfairDisplay(
+            fontStyle: FontStyle.italic,
+            fontSize: 12,
+            color: Colors.white,
+          ),
+        ),
+        trailing: CircleAvatar(
+            radius: 20,
+            backgroundColor: Colors.white,
+            child: IconButton(
               onPressed: () {},
               icon: const Icon(Icons.map),
-              color: Colors.black,
+              color: Colors.orange,
             )));
   }
 }
