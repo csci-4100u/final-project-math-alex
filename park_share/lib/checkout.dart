@@ -7,11 +7,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Checkout extends StatefulWidget {
+  final String card;
+  Checkout(this.card);
+
   @override
-  _MyHomePageState createState() => _MyHomePageState();
+  _CheckoutState createState() => _CheckoutState();
 }
 
-class _MyHomePageState extends State<Checkout> {
+class _CheckoutState extends State<Checkout> {
+  int _selectedCard = 0;
+  final ads = FirebaseFirestore.instance.collection('Ads');
+  TextEditingController _controllerone = TextEditingController();
+  TextEditingController _controllertwo = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,142 +35,126 @@ class _MyHomePageState extends State<Checkout> {
                   color: Colors.white,
                 ))),
         body: Container(
-          child: ScaffoldBodyContent(),
-          decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
-        ));
-  }
-}
-
-class ScaffoldBodyContent extends StatefulWidget {
-  @override
-  State<ScaffoldBodyContent> createState() => _ScaffoldBodyContentState();
-}
-
-class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
-  int _selectedCard = 0;
-  final ads = FirebaseFirestore.instance.collection('Ads');
-  TextEditingController _controllerone = TextEditingController();
-  TextEditingController _controllertwo = TextEditingController();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        SizedBox(
-          height: 45,
-        ),
-
-        // container holds checkout summary
-        Align(
-          alignment: Alignment.center,
-          child: Container(
-            width: 300,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.black,
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                height: 45,
               ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
-                    child: Text(
-                      "Payment Summary",
-                      style: GoogleFonts.playfairDisplay(
-                        fontStyle: FontStyle.normal,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 22,
-                        color: Colors.black,
-                      ),
-                      textAlign: TextAlign.center,
+
+              // container holds checkout summary
+              Align(
+                alignment: Alignment.center,
+                child: Container(
+                  width: 300,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colors.black,
                     ),
                   ),
-                  ListTile(
-                    title: Text("Parking Lot: "),
-                    trailing: Text(SelectedAd[0].ParkingLot),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
+                          child: Text(
+                            "Payment Summary",
+                            style: GoogleFonts.playfairDisplay(
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 22,
+                              color: Colors.black,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        ListTile(
+                          title: Text("Parking Lot: "),
+                          trailing: Text(SelectedAd[0].ParkingLot),
+                        ),
+                        ListTile(
+                          title: Text("From"),
+                          subtitle: Text(SelectedAd[0].AvaiableFrom),
+                        ),
+                        ListTile(
+                            title: Text("To"),
+                            subtitle: Text(SelectedAd[0].AvaiableTill)),
+                        Divider(
+                          thickness: 2,
+                          color: Colors.grey,
+                          indent: 25,
+                          endIndent: 25,
+                          height: 0,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(0, 15, 0, 0),
+                          child: ListTile(
+                              title: Text("Credit Card"),
+                              trailing:
+                                  Text("******${widget.card.substring(8 - 2)}"),
+                              subtitle: Text(
+                                "You will be charged in two days.",
+                              )),
+                        ),
+                        ListTile(
+                            title: Text("Total"),
+                            trailing: Text("\$${SelectedAd[0].Cost}"),
+                            subtitle: Text("Including tax.")),
+                      ],
+                    ),
                   ),
-                  ListTile(
-                    title: Text("From"),
-                    subtitle: Text(SelectedAd[0].AvaiableFrom),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    margin: EdgeInsets.fromLTRB(0, 15, 5, 10),
+                    width: 150,
+                    height: 55,
+                    child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(primary: Colors.red),
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text("Back",
+                            style: GoogleFonts.playfairDisplay(
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 19,
+                              color: Colors.white,
+                            ))),
                   ),
-                  ListTile(
-                      title: Text("To"),
-                      subtitle: Text(SelectedAd[0].AvaiableTill)),
-                  Divider(
-                    thickness: 2,
-                    color: Colors.grey,
-                    indent: 25,
-                    endIndent: 25,
-                    height: 0,
+                  Container(
+                    margin: EdgeInsets.fromLTRB(5, 15, 0, 10),
+                    width: 150,
+                    height: 55,
+                    child: ElevatedButton(
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Purchase confirmed')),
+                          );
+                          ads.doc(SelectedAd[0].DocumentID).update(
+                              {"Available": false, "UserBought": "User1"});
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => QRCodePage()),
+                          );
+                        },
+                        child: Text("Confirm",
+                            style: GoogleFonts.playfairDisplay(
+                              fontStyle: FontStyle.normal,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 19,
+                              color: Colors.white,
+                            ))),
                   ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(0, 15, 0, 0),
-                    child: ListTile(
-                        title: Text("CreditCard"),
-                        trailing: Text("**********1234"),
-                        subtitle: Text(
-                          "You will be charged in two days.",
-                        )),
-                  ),
-                  ListTile(
-                      title: Text("Total"),
-                      trailing: Text("\$${SelectedAd[0].Cost}"),
-                      subtitle: Text("Including tax.")),
                 ],
               ),
-            ),
+            ],
           ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              margin: EdgeInsets.fromLTRB(0, 15, 5, 10),
-              width: 150,
-              height: 55,
-              child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(primary: Colors.red),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => Payment()),
-                    );
-                  },
-                  child: Text("Back",
-                      style: GoogleFonts.playfairDisplay(
-                        fontStyle: FontStyle.normal,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 19,
-                        color: Colors.white,
-                      ))),
-            ),
-            Container(
-              margin: EdgeInsets.fromLTRB(5, 15, 0, 10),
-              width: 150,
-              height: 55,
-              child: ElevatedButton(
-                  onPressed: () {
-                    ads
-                        .doc(SelectedAd[0].DocumentID)
-                        .update({"Available": false});
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => QRCodePage()),
-                    );
-                  },
-                  child: Text("Confirm",
-                      style: GoogleFonts.playfairDisplay(
-                        fontStyle: FontStyle.normal,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 19,
-                        color: Colors.white,
-                      ))),
-            ),
-          ],
-        ),
-      ],
-    );
+          decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
+        ));
   }
 }

@@ -3,6 +3,7 @@ import 'package:park_share/dashboard.dart';
 import 'forgot_password.dart';
 import "registration.dart";
 import 'dashboard.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -19,121 +20,149 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        backgroundColor: Colors.grey[50],
-        appBar: AppBar(
-          title: const Text("Login"),
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: NetworkImage(
+              "https://freevector-images.s3.amazonaws.com/uploads/vector/preview/40529/White_Background_generated.jpg"),
+          fit: BoxFit.cover,
         ),
-        body: Form(
-          key: _formKey,
-          child: ListView(children: [
-            Column(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(top: 30, bottom: 30),
-                  child: Center(
-                    child: Image.asset(
-                      "images/ps.png",
-                      width: 200,
-                      height: 200,
+      ),
+      child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+          ),
+          body: Form(
+            key: _formKey,
+            child: ListView(children: [
+              Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 30, bottom: 30),
+                    child: Center(
+                      child: Image.asset(
+                        "images/ps.png",
+                        width: 280,
+                        height: 100,
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      //TODO add condition to check email against database
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                        labelText: 'Email',
-                        hintText: 'john.kennedy@ontariotechu.net'),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                      left: 20.0, right: 20.0, top: 15, bottom: 0),
-                  child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      //TODO add condition to check email against database
-                      return null;
-                    },
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                        labelText: 'Password',
-                        hintText: 'Enter password'),
-                  ),
-                ),
-                Container(
-                  alignment: const Alignment(0.9, 0.0),
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const ForgotPasswordPage()));
-                    },
-                    child: const Text(
-                      'Forgot Password?',
-                      style: TextStyle(color: Colors.blue, fontSize: 15),
+                  ListTile(
+                      title: Text(" Login",
+                          style: GoogleFonts.playfairDisplay(
+                            fontStyle: FontStyle.normal,
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          )),
+                      subtitle: Text("  Please sign in to continue")),
+                  SizedBox(height: 20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: TextFormField(
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Required Field';
+                        }
+                        return null;
+                      },
+                      decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                          labelText: 'Email',
+                          hintText: 'john.kennedy@ontariotechu.net'),
                     ),
                   ),
-                ),
-                Container(
-                  height: 50,
-                  width: 350,
-                  decoration: BoxDecoration(
-                      color: Colors.blue,
-                      borderRadius: BorderRadius.circular(5)),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Welcome')),
-                        );
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 20.0, right: 20.0, top: 15, bottom: 0),
+                    child: TextFormField(
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Required Field';
+                        }
+                        return null;
+                      },
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                          labelText: 'Password',
+                          hintText: 'Enter password'),
+                    ),
+                  ),
+                  Container(
+                    alignment: const Alignment(0.9, 0.0),
+                    child: TextButton(
+                      onPressed: () {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (_) => const DashboardPage()));
-                      }
-                    },
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(color: Colors.white, fontSize: 25),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 50,
-                ),
-                Row(
-                  children: [
-                    const Text('New User?'),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.push(context,
-                            MaterialPageRoute(builder: (_) => RegisterPage()));
+                                builder: (_) => const ForgotPasswordPage()));
                       },
-                      child: const Text(
-                        'Create Account',
-                        style: TextStyle(color: Colors.blue, fontSize: 15),
+                      child: Text(
+                        'Forgot Password?',
                       ),
                     ),
-                  ],
-                  mainAxisAlignment: MainAxisAlignment.center,
-                ),
-              ],
-            ),
-          ]),
-        ));
+                  ),
+                  Container(
+                    height: 50,
+                    width: 350,
+                    decoration: BoxDecoration(
+                        color: Colors.blue,
+                        borderRadius: BorderRadius.circular(5)),
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Welcome')),
+                          );
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => const DashboardPage()));
+                        }
+                      },
+                      child: Text('Login',
+                          style: GoogleFonts.playfairDisplay(
+                            fontStyle: FontStyle.normal,
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          )),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 50,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'New User?',
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => RegisterPage()));
+                        },
+                        child: Text(
+                          'Create Account',
+                        ),
+                      ),
+                    ],
+                    mainAxisAlignment: MainAxisAlignment.center,
+                  ),
+                ],
+              ),
+            ]),
+          )),
+    );
   }
 }
