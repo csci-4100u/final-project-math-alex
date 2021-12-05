@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/Account_Management/login.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
-import 'package:park_share/account_details.dart';
+import 'package:park_share/Account_Management/account_details.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'profile.dart';
+import 'package:park_share/Account_Management/profile.dart';
 
 class DashboardPage extends StatefulWidget {
   final Profile? profile;
@@ -207,6 +208,15 @@ class _DashboardWidgetState extends State<DashboardWidget> {
 
       // this takes you to the homepage
       // Navigator.popUntil(context, ((route) => route.isFirst));
+
+      if (index == 4) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LoginPage(),
+          ),
+        );
+      }
     });
   }
 }
