@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:park_share/parking_location.dart';
+import 'package:park_share/Parking_map/parking_location.dart';
 
 class ProviderHelper with ChangeNotifier {
   ParkingLocation _currentParkingLocation = ParkingLocation(

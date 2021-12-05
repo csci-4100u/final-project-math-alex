@@ -1,13 +1,12 @@
-import 'BottomSheet.dart';
 import 'package:flutter/material.dart';
+import 'package:park_share/Dashboard/dashboard.dart';
+import 'package:park_share/ParkingLot_Information/BottomSheet.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:intl/intl.dart';
 import 'dart:io';
 import 'dart:ui';
-import 'dashboard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/rendering.dart';
-import 'post_ad_helper.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class QRCodePage extends StatefulWidget {

@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
-import 'Account_Management/account_details.dart';
-import 'Account_Management/account_handler.dart';
-import 'package:park_share/dashboard.dart';
-import 'package:park_share/post_ad_main.dart';
-import 'package:park_share/GridView.dart';
-
-import 'Account_Management/profile.dart';
-import 'viewQRCodes.dart';
+import 'package:park_share/Account_Management/account_details.dart';
+import 'package:park_share/Dashboard/dashboard.dart';
+import 'package:park_share/Post_Ad/post_ad_main.dart';
+import 'package:park_share/User_ViewPages/viewQRCodes.dart';
 
 class MyBottomNavigationBar extends StatefulWidget {
-  // int? index;
-  // MyBottomNavigationBar({Key? key, @required this.index}) : super(key: key);
   @override
   _MyBottomNavigationBarState createState() => _MyBottomNavigationBarState();
 }

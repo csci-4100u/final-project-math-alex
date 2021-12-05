@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/dashboard.dart';
+import 'package:park_share/Dashboard/dashboard.dart';
 import 'package:provider/src/provider.dart';
 import 'forgot_password.dart';
 import "registration.dart";
-import '../dashboard.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'account_handler.dart';
 import 'profile.dart';

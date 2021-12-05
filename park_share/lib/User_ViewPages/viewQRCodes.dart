@@ -1,15 +1,11 @@
 // ignore_for_file: prefer_const_constructors, annotate_overrides, file_names
 import 'package:flutter/material.dart';
+import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
 import 'package:provider/src/provider.dart';
-import 'Account_Management/account_handler.dart';
-import 'BottomSheet.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-// import 'parking_location.dart';
-import 'bottom_navigation_bar.dart';
-import 'parking_map.dart';
 import 'viewAds.dart';
 
 int selectedIndex = -1;

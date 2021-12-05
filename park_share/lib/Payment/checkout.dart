@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/QRCode.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
+import 'package:park_share/ParkingLot_Information/BottomSheet.dart';
+import 'package:park_share/QRCode/QRCode.dart';
 import 'package:provider/src/provider.dart';
-import 'Account_Management/account_handler.dart';
-import 'BottomSheet.dart';
 import 'payment.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';

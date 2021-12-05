@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'checkout.dart';
-import 'GridView.dart';
-import 'BottomSheet.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 

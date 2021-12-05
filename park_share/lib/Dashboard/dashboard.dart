@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/parking_map.dart';
-import 'package:park_share/post_ad_main.dart';
-import 'Account_Management/account_details.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:park_share/Account_Management/account_details.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
+import 'package:park_share/Account_Management/login.dart';
+import 'package:park_share/Account_Management/profile.dart';
+import 'package:park_share/Parking_map/parking_map.dart';
+import 'package:park_share/Post_Ad/post_ad_main.dart';
+import 'package:park_share/User_ViewPages/viewQRCodes.dart';
 import 'package:provider/src/provider.dart';
-import 'Account_Management/account_handler.dart';
-import 'Account_Management/login.dart';
-import 'Account_Management/profile.dart';
-import 'viewQRCodes.dart';
 
 class DashboardPage extends StatefulWidget {
   @override

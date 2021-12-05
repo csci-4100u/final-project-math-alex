@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:park_share/GridView.dart';
-import 'package:park_share/dashboard.dart';
-import 'package:park_share/bottom_navigation_bar.dart';
-import 'package:park_share/parking_map.dart';
-import 'package:park_share/post_ad_helper.dart';
+import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
+import 'package:park_share/Post_Ad/post_ad_helper.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-
 import 'dart:io';
 import 'dart:ui';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import 'Account_Management/account_details.dart';
 
 class PostAdMainPage extends StatefulWidget {
   const PostAdMainPage({Key? key}) : super(key: key);

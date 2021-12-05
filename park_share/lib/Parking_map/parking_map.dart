@@ -5,13 +5,13 @@ import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:material_floating_search_bar/material_floating_search_bar.dart';
-import 'package:park_share/parking_location.dart';
-import 'package:park_share/provider_helper.dart';
+import 'package:park_share/Account_Management/profile.dart';
+import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
+import 'package:park_share/ParkingLot_Information/GridView.dart';
+import 'package:park_share/Parking_map/parking_location.dart';
+import 'package:park_share/Parking_map/provider_helper.dart';
 import 'package:provider/src/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'GridView.dart';
-import 'bottom_navigation_bar.dart';
-import 'Account_Management/profile.dart';
 
 class ParkingMapPage extends StatefulWidget {
   final Profile? profile;
