@@ -1,27 +1,45 @@
 // ignore_for_file: prefer_const_constructors, annotate_overrides, file_names
 import 'package:flutter/material.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
 import 'package:provider/src/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-import 'viewAds.dart';
+import 'view_userads.dart';
 
 int selectedIndex = -1;
-String ParkingLot = "Founders Lot 1";
 
-class viewQRCodes extends StatelessWidget {
+class ViewQrCodes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-            bottom: const TabBar(
+            bottom: TabBar(
               tabs: [
-                Tab(icon: Icon(Icons.qr_code)),
-                Tab(icon: Icon(Icons.list)),
+                Tab(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.qr_code),
+                      SizedBox(width: 8),
+                      Text('Purchased Spots'),
+                    ],
+                  ),
+                ),
+                Tab(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.list),
+                      SizedBox(width: 8),
+                      Text('My Ads'),
+                    ],
+                  ),
+                ),
               ],
             ),
             backgroundColor: Colors.teal,
@@ -42,12 +60,12 @@ class viewQRCodes extends StatelessWidget {
                 decoration:
                     new BoxDecoration(color: Colors.teal.withOpacity(0.1))),
             Container(
-                child: userAds(),
+                child: UserPostedAds(),
                 decoration:
                     new BoxDecoration(color: Colors.teal.withOpacity(0.1)))
           ],
         ),
-        bottomNavigationBar: MyBottomNavigationBar(),
+        bottomNavigationBar: MyBottomNavigationBar(1),
       ),
     );
   }
@@ -63,10 +81,9 @@ class GridViewBuilder extends StatefulWidget {
 class _GridViewBuilderState extends State<GridViewBuilder> {
   @override
   Widget build(BuildContext context) {
-    // String StudentID = context.watch<AccountHandler>().getProfile!.getSid();
+    String StudentID = context.watch<AccountHandler>().getProfile!.getSid();
     return StreamBuilder(
-      // stream: getFilteredData(StudentID),
-      stream: FirebaseFirestore.instance.collection('Ads').snapshots(),
+      stream: getFilteredData(StudentID),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (!snapshot.hasData) {
           return Center(child: const Text('Loading events...'));
@@ -129,9 +146,6 @@ class PopUpQRCodeScreen extends StatelessWidget {
 }
 
 Stream<QuerySnapshot> getFilteredData(String UserID) {
-  // if (widget.selection == "All") {
-  // return ads.snapshots();
-  // }
   final ads = FirebaseFirestore.instance.collection('Ads');
   return ads.where('UserBought', isEqualTo: UserID).snapshots();
 }

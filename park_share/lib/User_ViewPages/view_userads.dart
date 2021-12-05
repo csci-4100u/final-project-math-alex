@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:provider/src/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -9,20 +10,19 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 final ads = FirebaseFirestore.instance.collection('Ads');
 
-class userAds extends StatefulWidget {
-  const userAds({Key? key}) : super(key: key);
+class UserPostedAds extends StatefulWidget {
+  const UserPostedAds({Key? key}) : super(key: key);
 
   @override
-  _userAdsState createState() => _userAdsState();
+  _UserPostedAdsState createState() => _UserPostedAdsState();
 }
 
-class _userAdsState extends State<userAds> {
+class _UserPostedAdsState extends State<UserPostedAds> {
   @override
   Widget build(BuildContext context) {
-    // String StudentID = context.watch<AccountHandler>().getProfile!.getSid();
+    String StudentID = context.watch<AccountHandler>().getProfile!.getSid();
     return StreamBuilder(
-      // stream: getFilteredData(StudentID),
-      stream: FirebaseFirestore.instance.collection('Ads').snapshots(),
+      stream: getFilteredData(StudentID),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (!snapshot.hasData) {
           return Center(child: const Text('Loading events...'));
@@ -160,16 +160,24 @@ class _userAdsState extends State<userAds> {
                           ],
                         ),
                       ),
-                      Padding(
-                          padding: EdgeInsets.only(right: 10.0),
-                          child: TextButton(
-                              child: Text(
-                                'Delete Ad',
-                              ),
-                              onPressed: () {
-                                deleteID(snapshot.data.docs[index].id,
-                                    docData['QRCodeUrl']);
-                              })),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                                padding:
+                                    EdgeInsets.only(left: 10.0, bottom: 5.0),
+                                child: AvaliableIcon(docData['Available'])),
+                            Padding(
+                                padding: EdgeInsets.only(right: 10.0),
+                                child: TextButton(
+                                    child: Text(
+                                      'Delete Ad',
+                                    ),
+                                    onPressed: () {
+                                      deleteID(snapshot.data.docs[index].id,
+                                          docData['QRCodeUrl']);
+                                    })),
+                          ]),
                     ],
                   ),
                 ),
@@ -177,6 +185,21 @@ class _userAdsState extends State<userAds> {
             });
       },
     );
+  }
+
+  Widget AvaliableIcon(bool avalaibleStatus) {
+    if (avalaibleStatus == true) {
+      return Container(
+          width: 50,
+          height: 50,
+          child: Image.network(
+              'https://previews.123rf.com/images/bankrx/bankrx1902/bankrx190200535/118018696-grunge-green-active-word-with-star-icon-round-rubber-seal-stamp-on-white-background.jpg'));
+    }
+    return Container(
+        width: 65,
+        height: 65,
+        child: Image.network(
+            'https://thumbs.dreamstime.com/b/sold-icon-concept-logo-vector-design-207255721.jpg'));
   }
 
   Future<void> deleteID(String id, String QRCodeUrl) async {
@@ -189,9 +212,6 @@ class _userAdsState extends State<userAds> {
   }
 
   Stream<QuerySnapshot> getFilteredData(String UserID) {
-    // if (widget.selection == "All") {
-    // return ads.snapshots();
-    // }
     final ads = FirebaseFirestore.instance.collection('Ads');
     return ads.where('UserBought', isEqualTo: UserID).snapshots();
   }

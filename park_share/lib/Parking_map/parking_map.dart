@@ -7,7 +7,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:material_floating_search_bar/material_floating_search_bar.dart';
 import 'package:park_share/Account_Management/profile.dart';
 import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
-import 'package:park_share/ParkingLot_Information/GridView.dart';
+import 'package:park_share/ParkingLot_Information/list_view_ads.dart';
 import 'package:park_share/Parking_map/parking_location.dart';
 import 'package:park_share/Parking_map/provider_helper.dart';
 import 'package:provider/src/provider.dart';
@@ -93,7 +93,7 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
           color: Colors.black,
         ),
       ),
-      bottomNavigationBar: MyBottomNavigationBar(),
+      bottomNavigationBar: MyBottomNavigationBar(0),
     );
   }
 
@@ -377,7 +377,8 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => GridPage()),
+                          MaterialPageRoute(
+                              builder: (context) => ListOfAvalaibleAds()),
                         );
                       },
                       child: Text(

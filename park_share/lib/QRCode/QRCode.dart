@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:park_share/Dashboard/dashboard.dart';
-import 'package:park_share/ParkingLot_Information/BottomSheet.dart';
+import 'package:park_share/ParkingLot_Information/adbottom_sheet.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:intl/intl.dart';
 import 'dart:io';

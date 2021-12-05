@@ -5,7 +5,7 @@ import 'package:park_share/Payment/payment.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'AdSelected.dart';
+import 'selected_ad.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -155,17 +155,5 @@ class BottomSheetApp extends StatelessWidget {
                             decoration: BoxDecoration(color: Colors.black12))))
               ]));
         });
-  }
-
-  String avaliableInDays(String AdDate) {
-    final UpdatedDate = DateTime(int.parse(AdDate.substring(0, 4)),
-        int.parse(AdDate.substring(5, 7)), int.parse(AdDate.substring(8, 10)));
-    final TodaysDate = DateTime.now();
-    final NumberofDays = UpdatedDate.difference(TodaysDate).inDays;
-    if (NumberofDays < 0) {
-      return "Not available anymore!";
-    } else {
-      return (NumberofDays.toString() + " days left");
-    }
   }
 }

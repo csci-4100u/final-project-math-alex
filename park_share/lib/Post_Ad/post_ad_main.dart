@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
 import 'package:park_share/Dashboard/dashboard.dart';
 import 'package:park_share/Post_Ad/post_ad_helper.dart';
+import 'package:provider/src/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'dart:io';
 import 'dart:ui';
@@ -11,7 +13,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'notification.dart';
-import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
+
+String userID = "";
 
 class PostAdMainPage extends StatefulWidget {
   // const PostAdMainPage({Key? key}) : super(key: key);
@@ -27,6 +30,7 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
 
   @override
   Widget build(BuildContext context) {
+    userID = context.watch<AccountHandler>().getProfile!.getSid();
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -53,7 +57,7 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
           child: PostAdWidget(),
           decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
         ),
-        bottomNavigationBar: MyBottomNavigationBar(),
+        bottomNavigationBar: MyBottomNavigationBar(2),
       ),
     );
   }
@@ -81,7 +85,6 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   String _selectedTime = "";
   String title = "";
   String memo = "";
-  String userID = "user"; // TODO get user ID from login information
   String QRCodeUrl = "";
 
   TextEditingController dateinput1 = TextEditingController();
@@ -92,9 +95,6 @@ class _PostAdWidgetState extends State<PostAdWidget> {
   TextEditingController titleinput = TextEditingController();
   TextEditingController noteinput = TextEditingController();
   TextEditingController phoneinput = TextEditingController();
-
-  //List<String> parkingItems =['Founders Lot 1', 'Founders Lot 2', 'Founders Lot 3', 'Founders Lot 4', 'Founders Lot 5',
-  //                            'Commencement Lot', 'Simcoe Vilaage Lot', 'Mary Street'];
 
   List<DropdownMenuItem<String>> menuItems = const [
     DropdownMenuItem(child: Text("Founders Lot 1"), value: "Founders Lot 1"),
@@ -410,9 +410,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                 if (ad_post_formKey.currentState!.validate()) {
                   // If the form is valid, display a snackbar. In the real world,
                   // you'd often call a server or save the information in a database.
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Posting Ad')),
-                  );
+
                   setState(() {
                     NotificationApi(context).showNotification();
                     print(2);
@@ -426,7 +424,6 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                         selectedLot.toString(),
                         titleinput.text,
                         noteinput.text,
-                        // phoneinput.text,
                         phoneFormating(phoneinput.text),
                         selectedRentalType.toString(),
                         userID,

@@ -1,7 +1,10 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:park_share/Parking_map/parking_map.dart';
-import 'BottomSheet.dart';
+import 'package:park_share/User_ViewPages/view_userads.dart';
+import 'package:provider/src/provider.dart';
+import 'adbottom_sheet.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,7 +14,7 @@ final ads = FirebaseFirestore.instance.collection('Ads');
 int selectedIndex = -1;
 String ParkingLot = "Founders Lot 1";
 
-class GridPage extends StatelessWidget {
+class ListOfAvalaibleAds extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,17 +78,15 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
   bool isHover = false;
   @override
   Widget build(BuildContext context) {
+    String userStudentNumber =
+        context.watch<AccountHandler>().getProfile!.getSid();
     return StreamBuilder(
-      // getFilteredData(ParkingLot),
-      stream: ads.snapshots(),
+      stream: getFilteredData(ParkingLot, userStudentNumber),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (!snapshot.hasData) {
           return Center(child: const Text('Loading events...'));
         }
         return ListView.builder(
-            // gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            //   crossAxisCount: 2,
-            // ),
             padding: const EdgeInsets.all(5),
             itemCount: snapshot.data.docs.length,
             itemBuilder: (BuildContext ctx, index) {
@@ -114,11 +115,14 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
   }
 }
 
-Stream<QuerySnapshot> getFilteredData(String ParkingLot) {
+Stream<QuerySnapshot> getFilteredData(String ParkingLot, String userLoggedIn) {
   // if (widget.selection == "All") {
   // return ads.snapshots();
   // }
-  return ads.where('ParkingLot', isEqualTo: ParkingLot).snapshots();
+  return ads
+      .where('ParkingLot', isEqualTo: ParkingLot)
+      .where('UserPosted', isNotEqualTo: userLoggedIn)
+      .snapshots();
 }
 
 class GridViewInformation extends StatelessWidget {

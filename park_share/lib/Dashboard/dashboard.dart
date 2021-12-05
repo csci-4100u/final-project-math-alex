@@ -6,7 +6,7 @@ import 'package:park_share/Account_Management/login.dart';
 import 'package:park_share/Account_Management/profile.dart';
 import 'package:park_share/Parking_map/parking_map.dart';
 import 'package:park_share/Post_Ad/post_ad_main.dart';
-import 'package:park_share/User_ViewPages/viewQRCodes.dart';
+import 'package:park_share/User_ViewPages/view_bought_qrcodes.dart';
 import 'package:provider/src/provider.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -57,20 +57,20 @@ class _DashboardWidgetState extends State<DashboardWidget> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: EdgeInsets.fromLTRB(90.0, 60.0, 90.0, 10.0),
+      padding: EdgeInsets.fromLTRB(85.0, 60.0, 85.0, 10.0),
       children: [
         Container(
             alignment: Alignment.center,
             padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 20.0),
             child: ListTile(
-                title: Text("  Welcome " + widget.profile?.getFirstName() + "!",
+                title: Text(" Welcome " + widget.profile?.getFirstName() + "!",
                     style: GoogleFonts.playfairDisplay(
                       fontStyle: FontStyle.normal,
                       fontWeight: FontWeight.bold,
                       fontSize: 25,
                       color: Colors.black,
                     )),
-                subtitle: Text("  Please select one of the following options:",
+                subtitle: Text("   Please select one of the following options:",
                     style: GoogleFonts.playfairDisplay(
                       fontStyle: FontStyle.italic,
                       fontSize: 11,
@@ -83,7 +83,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.search,
               color: Colors.blue,
             ),
-            title: Text("    Search parking",
+            title: Text("Search for parking",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -102,7 +102,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.view_quilt,
               color: Colors.grey,
             ),
-            title: Text("    View QRCodes",
+            title: Text("My ParkIT",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -121,7 +121,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.add_circle_outline,
               color: Colors.amber,
             ),
-            title: Text("    Post Ad",
+            title: Text("Post Ad",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -140,7 +140,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.person,
               color: Colors.grey,
             ),
-            title: Text("    My Profile",
+            title: Text("Edit Profile",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -159,7 +159,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.logout,
               color: Colors.redAccent,
             ),
-            title: Text("    Logout",
+            title: Text("Logout",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -214,7 +214,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => viewQRCodes(),
+            builder: (context) => ViewQrCodes(),
           ),
         );
       }

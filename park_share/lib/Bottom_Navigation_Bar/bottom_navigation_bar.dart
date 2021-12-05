@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:park_share/Account_Management/account_details.dart';
 import 'package:park_share/Dashboard/dashboard.dart';
 import 'package:park_share/Post_Ad/post_ad_main.dart';
-import 'package:park_share/User_ViewPages/viewQRCodes.dart';
+import 'package:park_share/User_ViewPages/view_bought_qrcodes.dart';
+
+int _selectedIndex = 0;
 
 class MyBottomNavigationBar extends StatefulWidget {
+  MyBottomNavigationBar(int InputselectedIndex) {
+    InputselectedIndex = _selectedIndex;
+  }
   @override
   _MyBottomNavigationBarState createState() => _MyBottomNavigationBarState();
 }
 
 class _MyBottomNavigationBarState extends State<MyBottomNavigationBar> {
-  int _selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     // int? _selectedIndex = widget.index;
@@ -70,7 +73,7 @@ class _MyBottomNavigationBarState extends State<MyBottomNavigationBar> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => viewQRCodes(),
+            builder: (context) => ViewQrCodes(),
           ),
         );
       }

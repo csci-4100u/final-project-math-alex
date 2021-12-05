@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:park_share/User_ViewPages/viewQRCodes.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:park_share/User_ViewPages/view_bought_qrcodes.dart';
 
 class NotificationApi {
   BuildContext context;
@@ -30,7 +30,7 @@ class NotificationApi {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => viewQRCodes(),
+        builder: (context) => ViewQrCodes(),
       ),
     );
   }

@@ -52,7 +52,6 @@ dependencies:
   google_fonts: ^2.1.0
   page_transition: ^2.0.4
   flutter_local_notifications:
-  flutter_multi_formatter:
   
   
   
