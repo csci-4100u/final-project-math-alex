@@ -165,16 +165,36 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   color: Colors.black,
                 )),
             onTap: () {
+              popup();
               _selectedIndex = 4;
               _onItemTapped(_selectedIndex);
-              Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => LoginPage()),
-                  (route) => false);
             },
           ),
         ),
       ],
+    );
+  }
+
+  Future<String?> popup() {
+    return showDialog<String>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Logout?'),
+        content: Text('Are you sure you want to logout?'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'Cancel'),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => LoginPage()),
+                (route) => false),
+            child: const Text('Logout'),
+          ),
+        ],
+      ),
     );
   }
 

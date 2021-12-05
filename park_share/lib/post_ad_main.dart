@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:park_share/GridView.dart';
 import 'package:park_share/dashboard.dart';
+import 'package:park_share/bottom_navigation_bar.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_helper.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -55,83 +56,7 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
           child: PostAdWidget(),
           decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.home,
-                color: Colors.black54,
-              ),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.list_alt,
-                color: Colors.black54,
-              ),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.add_circle_outline,
-                color: Colors.black54,
-              ),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.person_outlined,
-                color: Colors.black54,
-              ),
-              label: '',
-            ),
-          ],
-          currentIndex: _selectedIndex,
-          selectedItemColor: Colors.amber[800],
-          onTap: _onItemTapped,
-        ),
-      ),
-    );
-  }
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-      if (index == 0) {
-        WidgetsBinding.instance!.addPostFrameCallback((_) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => DashboardPage(),
-            ),
-          );
-        });
-      }
-      if (index == 1) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => GridPage(),
-          ),
-        );
-      }
-      //if(index == 2) Navigator.pushNamed(context, '/post_ad_main');
-      if (index == 3) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => AccountDetailsPage(),
-          ),
-        );
-      }
-    });
-  }
-
-  void _navigateToDashboard(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => DashboardPage(),
+        bottomNavigationBar: MyBottomNavigationBar(),
       ),
     );
   }

@@ -41,8 +41,12 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
           child: ListView(children: [
             Column(
               children: <Widget>[
+                Image.asset(
+                  'images/profile.png',
+                  height: 200,
+                ),
                 const SizedBox(
-                  height: 50,
+                  height: 10,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),

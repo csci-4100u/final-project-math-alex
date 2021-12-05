@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:park_share/QRCode.dart';
+import 'package:provider/src/provider.dart';
+import 'Account_Management/account_handler.dart';
 import 'BottomSheet.dart';
 import 'payment.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -22,6 +24,7 @@ class _CheckoutState extends State<Checkout> {
 
   @override
   Widget build(BuildContext context) {
+    String userId = context.watch<AccountHandler>().getProfile!.getSid();
     return Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
@@ -91,7 +94,7 @@ class _CheckoutState extends State<Checkout> {
                           child: ListTile(
                               title: Text("Credit Card"),
                               trailing: Text(
-                                  "************${widget.card.substring(16 - 4)}"),
+                                  "******${widget.card.substring(16 - 2)}"),
                               subtitle: Text(
                                 "You will be charged in two days.",
                               )),
@@ -135,7 +138,7 @@ class _CheckoutState extends State<Checkout> {
                             const SnackBar(content: Text('Purchase confirmed')),
                           );
                           ads.doc(SelectedAd[0].DocumentID).update(
-                              {"Available": false, "UserBought": "User1"});
+                              {"Available": false, "UserBought": userId});
                           Navigator.push(
                             context,
                             MaterialPageRoute(
