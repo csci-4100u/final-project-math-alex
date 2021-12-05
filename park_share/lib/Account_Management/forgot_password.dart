@@ -15,7 +15,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
                 "https://freevector-images.s3.amazonaws.com/uploads/vector/preview/40529/White_Background_generated.jpg"),
@@ -51,7 +51,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             fontWeight: FontWeight.bold,
                             color: Colors.black,
                           )),
-                      subtitle: Text("  Please enter your email below")),
+                      subtitle: const Text("  Please enter your email below")),
                   Padding(
                       padding: const EdgeInsets.only(
                           left: 20, right: 20, bottom: 10),
@@ -61,8 +61,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             if (value == null || value.isEmpty) {
                               return 'Required Field';
                             }
-
-                            //TODO add condition to check email against database
                             return null;
                           },
                           decoration: const InputDecoration(

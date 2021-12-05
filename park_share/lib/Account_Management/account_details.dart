@@ -3,6 +3,7 @@ import 'account_handler.dart';
 import 'profile.dart';
 import 'package:provider/src/provider.dart';
 
+//account details page shows all user information that they can edit
 class AccountDetailsPage extends StatefulWidget {
   final Profile? profile;
   const AccountDetailsPage({Key? key, this.profile}) : super(key: key);

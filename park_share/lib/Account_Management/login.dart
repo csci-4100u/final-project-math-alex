@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'account_handler.dart';
 import 'profile.dart';
 
+//login page that authenticates user with firestore database
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
 
@@ -23,7 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         image: DecorationImage(
           image: NetworkImage(
               "https://freevector-images.s3.amazonaws.com/uploads/vector/preview/40529/White_Background_generated.jpg"),
@@ -60,14 +61,17 @@ class _LoginPageState extends State<LoginPage> {
                             fontWeight: FontWeight.bold,
                             color: Colors.black,
                           )),
-                      subtitle: Text("  Please sign in to continue")),
-                  SizedBox(height: 20),
+                      subtitle: const Text("  Please sign in to continue")),
+                  const SizedBox(height: 20),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: TextFormField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Required Field';
+                        }
+                        if (value.contains("@") == false) {
+                          return 'Please enter a valid email address';
                         }
                         return null;
                       },

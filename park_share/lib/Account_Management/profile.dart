@@ -1,3 +1,4 @@
+//Profile class model to handle user accounts
 class Profile {
   String _fname = "",
       _lname = "",

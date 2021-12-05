@@ -3,7 +3,9 @@ import 'profile.dart';
 import 'account_handler.dart';
 import '/Dashboard/dashboard.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/src/provider.dart';
 
+//Registers user and validates all inputs
 class RegisterPage extends StatefulWidget {
   const RegisterPage({Key? key}) : super(key: key);
 
@@ -71,8 +73,8 @@ class _RegisterPageState extends State<RegisterPage> {
                             return 'Required Field';
                           }
 
-                          if (value.contains("@ontariotechu.net") == false) {
-                            return 'Please enter your Ontario Tech email';
+                          if (value.contains("@") == false) {
+                            return 'Please enter a valid email address';
                           }
                           return null;
                         },
@@ -128,7 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             labelText: 'Phone Number',
                             filled: true,
                             fillColor: Colors.white,
-                            hintText: '416-123-4567'),
+                            hintText: '4161234567'),
                       ),
                     ),
                     Padding(
@@ -227,7 +229,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         'This Email/Student ID is already registered')),
                               );
                             } else {
-                              setState(() {
+                              setState(() async {
                                 AccountHandler.accountHandler.addUser(
                                     fnameController.text.toString(),
                                     lnameController.text.toString(),
@@ -236,6 +238,17 @@ class _RegisterPageState extends State<RegisterPage> {
                                     pController.text.toString(),
                                     passwordController.text.toString());
 
+                                Profile currentProfile = await AccountHandler
+                                    .accountHandler
+                                    .getUser(emailController.text.toString());
+                                context.read<AccountHandler>().setProfile =
+                                    Profile(
+                                        fnameController.text.toString(),
+                                        lnameController.text.toString(),
+                                        emailController.text.toString(),
+                                        sidController.text.toString(),
+                                        pController.text.toString(),
+                                        passwordController.text.toString());
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(

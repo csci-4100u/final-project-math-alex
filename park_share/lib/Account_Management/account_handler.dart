@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'profile.dart';
 
+//handles data transfer for user account details with firestore
 class AccountHandler with ChangeNotifier {
   AccountHandler._privateConstructor();
   Profile? _profile;
