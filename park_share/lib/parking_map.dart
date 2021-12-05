@@ -10,7 +10,7 @@ import 'package:park_share/provider_helper.dart';
 import 'package:provider/src/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'bottom_navigation_bar.dart';
-import 'profile.dart';
+import 'Account_Management/profile.dart';
 
 class ParkingMapPage extends StatefulWidget {
   final Profile? profile;

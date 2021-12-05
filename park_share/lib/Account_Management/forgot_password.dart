@@ -94,6 +94,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             return null;
                           },
                           decoration: const InputDecoration(
+                              filled: true,
+                              fillColor: Colors.white,
                               border: OutlineInputBorder(),
                               labelText: 'Email',
                               hintText: 'john.kennedy@ontariotechu.net'),

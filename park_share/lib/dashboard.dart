@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
-import 'package:park_share/account_details.dart';
+import 'Account_Management/account_details.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/src/provider.dart';
-import 'account_handler.dart';
-import 'login.dart';
-import 'profile.dart';
+import 'Account_Management/account_handler.dart';
+import 'Account_Management/login.dart';
+import 'Account_Management/profile.dart';
 
 class DashboardPage extends StatefulWidget {
   @override

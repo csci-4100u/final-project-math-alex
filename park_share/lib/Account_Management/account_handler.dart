@@ -1,9 +1,18 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'profile.dart';
 
-class AccountHandler {
+class AccountHandler with ChangeNotifier {
   AccountHandler._privateConstructor();
-  Profile? profile;
+  Profile? _profile;
+  Profile? get getProfile {
+    return _profile;
+  }
+
+  set setProfile(Profile? profile) {
+    _profile = profile;
+    notifyListeners();
+  }
 
   static AccountHandler accountHandler = AccountHandler._privateConstructor();
 

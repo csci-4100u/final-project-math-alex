@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/account_details.dart';
-import 'package:park_share/account_handler.dart';
+import 'Account_Management/account_details.dart';
+import 'Account_Management/account_handler.dart';
 import 'package:park_share/dashboard.dart';
 import 'package:park_share/post_ad_main.dart';
 
-import 'profile.dart';
+import 'Account_Management/profile.dart';
 
 class MyBottomNavigationBar extends StatefulWidget {
   final Profile? profile;
