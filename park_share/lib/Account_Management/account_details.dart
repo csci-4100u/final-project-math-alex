@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'account_handler.dart';
 import 'profile.dart';
 import 'package:provider/src/provider.dart';
+import 'package:park_share/Dashboard/dashboard.dart';
 
 //account details page shows all user information that they can edit
 class AccountDetailsPage extends StatefulWidget {
@@ -347,12 +348,13 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                       color: Colors.blue,
                       borderRadius: BorderRadius.circular(5)),
                   child: ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       if (_formKey.currentState!.validate()) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Saved')),
                         );
-                        AccountHandler.accountHandler.updateUser(
+
+                        await AccountHandler.accountHandler.updateUser(
                             fnameController.text.toString(),
                             lnameController.text.toString(),
                             emailController.text.toString(),
@@ -360,7 +362,19 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                             pController.text.toString(),
                             passwordController.text.toString());
 
-                        setState(() {});
+                        Profile currentProfile = await AccountHandler
+                            .accountHandler
+                            .getUser(emailController.text.toString());
+                        context.read<AccountHandler>().setProfile =
+                            currentProfile;
+
+                        setState(() {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => DashboardPage(),
+                              ));
+                        });
                       }
                     },
                     child: const Text(
