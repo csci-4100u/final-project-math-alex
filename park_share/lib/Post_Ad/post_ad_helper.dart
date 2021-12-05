@@ -1,4 +1,5 @@
 import 'post_ad_main.dart';
+//import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -39,6 +40,7 @@ class FireBaseHelper {
     String availableTill,
     String QRImageLink,
     double rate,
+    String userBought,
   ) {
     return collectionReference
         .add({
@@ -52,7 +54,8 @@ class FireBaseHelper {
           'AvailableFrom': availableFrom,
           'AvailableTill': availableTill,
           'Available': true,
-          'QRCodeUrl': QRImageLink
+          'QRCodeUrl': QRImageLink,
+          'UserBought': userBought
         })
         .then((value) => print("Ad posted"))
         .catchError((error) => print("Failed to post ad: $error"));
@@ -85,9 +88,7 @@ class RentalRateFormatter {
 
 class DateTimeHelper {
   //String _setTime, _setDate;
-
   //String _hour, _minute, _time;
-
   //String dateTime;
 
   DateTimeHelper._privateConstructor();

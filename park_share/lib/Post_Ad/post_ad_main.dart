@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
+import 'package:park_share/Dashboard/dashboard.dart';
 import 'package:park_share/Post_Ad/post_ad_helper.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'dart:io';
@@ -9,9 +10,11 @@ import 'dart:ui';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'notification.dart';
+import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 
 class PostAdMainPage extends StatefulWidget {
-  const PostAdMainPage({Key? key}) : super(key: key);
+  // const PostAdMainPage({Key? key}) : super(key: key);
 
   final String pageTitle = "PARK IT";
 
@@ -169,6 +172,8 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: TextFormField(
               controller: phoneinput,
+              keyboardType: TextInputType.phone,
+              maxLength: 10,
               decoration: const InputDecoration(
                 filled: true,
                 fillColor: Colors.white,
@@ -400,7 +405,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   backgroundColor:
                       MaterialStateProperty.all<Color>(Colors.teal)),
               onPressed: () {
-                //print("POST AD button clicked");
+                print(phoneFormating(phoneinput.text));
                 // Validate returns true if the form is valid, or false otherwise.
                 if (ad_post_formKey.currentState!.validate()) {
                   // If the form is valid, display a snackbar. In the real world,
@@ -409,6 +414,9 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                     const SnackBar(content: Text('Posting Ad')),
                   );
                   setState(() {
+                    NotificationApi(context).showNotification();
+                    print(2);
+
                     QRCodeToImage(
                         selectedLot.toString() + rateinput.text + userID);
 
@@ -418,20 +426,32 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                         selectedLot.toString(),
                         titleinput.text,
                         noteinput.text,
-                        phoneinput.text,
+                        // phoneinput.text,
+                        phoneFormating(phoneinput.text),
                         selectedRentalType.toString(),
                         userID,
                         dateinput1.text + " " + timeinput1.text,
                         dateinput2.text + " " + timeinput2.text,
                         FireBaseHelper.fbHelper.QRCodeLink,
-                        double.parse(rateinput.text));
+                        double.parse(rateinput.text),
+                        "");
 
                     ad_post_formKey.currentState!.reset();
                     _clearForm();
                   });
-                }
 
-                //Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DashboardPage(),
+                    ),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                        content: Text('Make sure to fill out all the fields.')),
+                  );
+                }
               },
               child: Text(
                 '            POST AD            ',
@@ -475,10 +495,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
     if (picked != null && picked != selectedDate) {
       setState(() {
         selectedDate = picked;
-        //controller.text = selectedDate.month.toString() + "/" + selectedDate.day.toString() + "/" + selectedDate.year.toString();
         controller.text = DateTimeHelper.formatDate(selectedDate);
-        //.toString()
-        //.substring(0, 11); // truncating time components
       });
     }
   }
@@ -492,5 +509,11 @@ class _PostAdWidgetState extends State<PostAdWidget> {
     titleinput.clear();
     noteinput.clear();
     phoneinput.clear();
+  }
+
+  String phoneFormating(String x) {
+    return ("(${x.substring(0, 3)})-${x.substring(3, 6)}-${x.substring(
+      6,
+    )}");
   }
 }
