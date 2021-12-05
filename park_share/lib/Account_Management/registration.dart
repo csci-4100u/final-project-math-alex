@@ -45,14 +45,11 @@ class _RegisterPageState extends State<RegisterPage> {
               child: ListView(children: [
                 Column(
                   children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 30, bottom: 0),
-                      child: Center(
-                        child: Image.asset(
-                          "images/ps.png",
-                          width: 200,
-                          height: 200,
-                        ),
+                    Center(
+                      child: Image.asset(
+                        "images/ps.png",
+                        width: 200,
+                        height: 200,
                       ),
                     ),
                     ListTile(
