@@ -6,7 +6,7 @@ import 'package:park_share/dashboard.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_helper.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'account_details.dart';
+import '/Account_Management/account_details.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:path_provider/path_provider.dart';
