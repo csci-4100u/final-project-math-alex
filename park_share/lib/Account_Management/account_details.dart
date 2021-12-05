@@ -51,18 +51,41 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-
-                      if (value.contains("@ontariotechu.net") == false) {
-                        return 'Please enter your Ontario Tech email';
-                      }
-                      return null;
-                    },
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit Email'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
+                            return null;
+                          },
+                          controller: emailController,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'Email',
+                              hintText: 'john.kennedy@ontariotechu.net'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    readOnly: true,
                     controller: emailController,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'Email',
                         hintText: 'john.kennedy@ontariotechu.net'),
@@ -72,18 +95,45 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   padding:
                       const EdgeInsets.only(left: 20.0, right: 20.0, top: 15),
                   child: TextFormField(
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit Student ID'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
+                            if (value.length != 9) {
+                              return 'Please enter 9 numerical digits';
+                            }
+                            return null;
+                          },
+                          controller: sidController,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'Student Number',
+                              hintText: '100123456'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
                     keyboardType: TextInputType.number,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      if (value.length != 9) {
-                        return 'Please enter 9 numerical digits';
-                      }
-                      return null;
-                    },
                     controller: sidController,
+                    readOnly: true,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'Student Number',
                         hintText: '100123456'),
@@ -93,18 +143,45 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   padding:
                       const EdgeInsets.only(left: 20.0, right: 20.0, top: 15),
                   child: TextFormField(
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit Phone Number'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
+                            if (value.length != 9) {
+                              return 'Please enter 10 numerical digits';
+                            }
+                            return null;
+                          },
+                          controller: pController,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'Phone Number',
+                              hintText: '4161234567'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
                     keyboardType: TextInputType.number,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      if (value.length != 9) {
-                        return 'Please enter 10 numerical digits';
-                      }
-                      return null;
-                    },
                     controller: pController,
+                    readOnly: true,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'Phone Number',
                         hintText: '4161234567'),
@@ -114,14 +191,41 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   padding: const EdgeInsets.only(
                       left: 20.0, right: 20.0, top: 15, bottom: 0),
                   child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      return null;
-                    },
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit First Name'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
+                            return null;
+                          },
+                          controller: fnameController,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'First Name',
+                              hintText: 'John'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
                     controller: fnameController,
+                    readOnly: true,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'First Name',
                         hintText: 'John'),
@@ -131,14 +235,41 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   padding: const EdgeInsets.only(
                       left: 20.0, right: 20.0, top: 15, bottom: 0),
                   child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
-                      return null;
-                    },
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit Last Name'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
+                            return null;
+                          },
+                          controller: lnameController,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'Last Name',
+                              hintText: 'Doe'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
                     controller: lnameController,
+                    readOnly: true,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'Last Name',
                         hintText: 'Doe'),
@@ -148,33 +279,61 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                   padding: const EdgeInsets.only(
                       left: 20.0, right: 20.0, top: 15, bottom: 20),
                   child: TextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Required Field';
-                      }
+                    onTap: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('Edit Password'),
+                        content: TextFormField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Required Field';
+                            }
 
-                      if (value.contains(
-                              RegExp(r'[A-Z]', caseSensitive: true)) ==
-                          false) {
-                        return 'Must contain a capital letter';
-                      }
+                            if (value.contains(
+                                    RegExp(r'[A-Z]', caseSensitive: true)) ==
+                                false) {
+                              return 'Must contain a capital letter';
+                            }
 
-                      if (value.contains(
-                              RegExp(r'[a-z]', caseSensitive: true)) ==
-                          false) {
-                        return 'Must contain a lowercase letter';
-                      }
-                      if (value.length < 8) {
-                        return 'Must be atleast 8 characters';
-                      }
-                      if (value.contains(RegExp(r'[0-9]')) == false) {
-                        return 'Must contain atleast 1 number';
-                      }
-                      return null;
-                    },
+                            if (value.contains(
+                                    RegExp(r'[a-z]', caseSensitive: true)) ==
+                                false) {
+                              return 'Must contain a lowercase letter';
+                            }
+                            if (value.length < 8) {
+                              return 'Must be atleast 8 characters';
+                            }
+                            if (value.contains(RegExp(r'[0-9]')) == false) {
+                              return 'Must contain atleast 1 number';
+                            }
+                            return null;
+                          },
+                          controller: passwordController,
+                          obscureText: true,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              labelText: 'Password',
+                              hintText: 'Enter Password'),
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, 'Cancel'),
+                            child: const Text('Cancel'),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context, 'OK');
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    ),
                     controller: passwordController,
+                    readOnly: true,
                     obscureText: true,
                     decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.edit),
                         border: OutlineInputBorder(),
                         labelText: 'Password',
                         hintText: 'Enter password'),
@@ -192,6 +351,13 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Saved')),
                         );
+                        AccountHandler.accountHandler.updateUser(
+                            fnameController.text.toString(),
+                            lnameController.text.toString(),
+                            emailController.text.toString(),
+                            sidController.text.toString(),
+                            pController.text.toString(),
+                            passwordController.text.toString());
 
                         setState(() {});
                       }

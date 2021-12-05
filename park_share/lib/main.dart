@@ -25,6 +25,7 @@ class MyApp extends StatelessWidget {
       title: 'PARK IT',
       theme: ThemeData(primarySwatch: Colors.teal),
       home: LoginPage(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/Dashboard/dashboard.dart';
+import '/dashboard/dashboard.dart';
 import 'package:provider/src/provider.dart';
 import 'forgot_password.dart';
 import "registration.dart";

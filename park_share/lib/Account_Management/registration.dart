@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/Dashboard/dashboard.dart';
 import 'profile.dart';
 import 'account_handler.dart';
+import '/Dashboard/dashboard.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RegisterPage extends StatefulWidget {
