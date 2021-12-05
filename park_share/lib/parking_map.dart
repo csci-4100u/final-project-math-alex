@@ -9,6 +9,7 @@ import 'package:park_share/parking_location.dart';
 import 'package:park_share/provider_helper.dart';
 import 'package:provider/src/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'GridView.dart';
 import 'bottom_navigation_bar.dart';
 import 'Account_Management/profile.dart';
 
@@ -373,7 +374,12 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                           ),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => GridPage()),
+                        );
+                      },
                       child: Text(
                         "Select this Location",
                         textAlign: TextAlign.center,

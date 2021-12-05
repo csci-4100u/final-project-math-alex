@@ -25,6 +25,7 @@ class _QRCodePageState extends State<QRCodePage> {
         appBar: AppBar(
           centerTitle: true,
           automaticallyImplyLeading: false,
+          backgroundColor: Colors.green,
           title: Text('QR Code',
               style: GoogleFonts.playfairDisplay(
                 fontStyle: FontStyle.normal,
@@ -33,149 +34,149 @@ class _QRCodePageState extends State<QRCodePage> {
                 color: Colors.white,
               )),
         ),
-        body: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Center(
-            child: Column(
+        body: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text("The QR Code can only be used ",
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontSize: 19,
+                          color: Colors.black,
+                        )),
+                    Text("ONCE",
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 19,
+                          color: Colors.black,
+                        ))
+                  ]),
+              Text("*Please scan it at the Parking Lot",
+                  style: GoogleFonts.playfairDisplay(
+                    fontStyle: FontStyle.italic,
+                    fontSize: 15,
+                    color: Colors.black,
+                  )),
+              Image.network(
+                SelectedAd[0].QRCodeURL,
+                width: 250.0,
+              ),
+              Text("Date Created: $formattedDate",
+                  style: GoogleFonts.playfairDisplay(
+                    fontStyle: FontStyle.italic,
+                    fontSize: 15,
+                    color: Colors.black,
+                  )),
+              SizedBox(
+                height: 15,
+              ),
+              Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text("The QR Code can only be used ",
-                            style: GoogleFonts.playfairDisplay(
-                              fontStyle: FontStyle.normal,
-                              fontSize: 19,
-                              color: Colors.black,
-                            )),
-                        Text("ONCE",
-                            style: GoogleFonts.playfairDisplay(
-                              fontStyle: FontStyle.normal,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 19,
-                              color: Colors.black,
-                            ))
-                      ]),
-                  Image.network(
-                    SelectedAd[0].QRCodeURL,
-                    width: 250.0,
-                  ),
-                  Text("Date Created: $formattedDate",
+                  Text('Available From: ',
                       style: GoogleFonts.playfairDisplay(
-                        fontStyle: FontStyle.normal,
+                        fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: Colors.black,
                       )),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  Text("Availability",
+                  Text(SelectedAd[0].AvaiableFrom,
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontSize: 14,
+                        color: Colors.black,
+                      ))
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Available Till: ',
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
                         fontWeight: FontWeight.bold,
-                        fontSize: 19,
+                        fontSize: 16,
                         color: Colors.black,
                       )),
-                  ListTile(
-                    title: Text('From: ',
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 19,
-                          color: Colors.black,
-                        )),
-                    trailing: Text(SelectedAd[0].AvaiableFrom,
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 16,
-                          color: Colors.black,
-                        )),
-                  ),
-                  ListTile(
-                    title: Text('Till: ',
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 19,
-                          color: Colors.black,
-                        )),
-                    trailing: Text(SelectedAd[0].AvaiableTill,
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 16,
-                          color: Colors.black,
-                        )),
-                  ),
-                  Text("Location",
+                  Text(SelectedAd[0].AvaiableTill,
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontSize: 14,
+                        color: Colors.black,
+                      ))
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Parking Lot: ',
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
                         fontWeight: FontWeight.bold,
-                        fontSize: 19,
+                        fontSize: 16,
                         color: Colors.black,
                       )),
-                  ListTile(
-                    title: Text('Lot: ',
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 19,
-                          color: Colors.black,
-                        )),
-                    trailing: Text(SelectedAd[0].ParkingLot,
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 16,
-                          color: Colors.black,
-                        )),
-                  ),
-                  ListTile(
-                    title: Text('Address: ',
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 19,
-                          color: Colors.black,
-                        )),
-                    trailing: Text("456 UOIT Rd.",
-                        style: GoogleFonts.playfairDisplay(
-                          fontStyle: FontStyle.normal,
-                          fontSize: 16,
-                          color: Colors.black,
-                        )),
-                  ),
-                  Text("${SelectedAd[0].UserComments}",
+                  Text(SelectedAd[0].ParkingLot,
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 15,
+                        fontSize: 14,
                         color: Colors.black,
-                      )),
-                  Text("${SelectedAd[0].PhoneNumber}",
+                      ))
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Address: ',
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
                         color: Colors.black,
                       )),
-                  Container(
-                    margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
-                    width: 250,
-                    height: 50,
-                    child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => DashboardPage()),
-                          );
-                        },
-                        child: Text("Return To Dashboard",
-                            style: GoogleFonts.playfairDisplay(
-                              fontStyle: FontStyle.normal,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 19,
-                              color: Colors.white,
-                            ))),
-                  ),
-                ]),
-          ),
-        ));
+                  Text(SelectedAd[0].ParkingLot,
+                      style: GoogleFonts.playfairDisplay(
+                        fontStyle: FontStyle.normal,
+                        fontSize: 14,
+                        color: Colors.black,
+                      ))
+                ],
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Text(
+                "Ad Note: ${SelectedAd[0].UserComments}",
+              ),
+              Text(
+                "Contact Number: ${SelectedAd[0].PhoneNumber}",
+              ),
+              Container(
+                margin: EdgeInsets.fromLTRB(0, 30, 0, 10),
+                width: 230,
+                height: 50,
+                child: ElevatedButton(
+                    style: ButtonStyle(
+                        backgroundColor:
+                            MaterialStateProperty.all<Color>(Colors.green)),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => DashboardPage()),
+                      );
+                    },
+                    child: Text("Return To Dashboard",
+                        style: GoogleFonts.playfairDisplay(
+                          fontStyle: FontStyle.normal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 19,
+                          color: Colors.white,
+                        ))),
+              ),
+            ]));
   }
 }
