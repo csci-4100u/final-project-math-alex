@@ -5,7 +5,6 @@ class Profile {
       _password = "",
       _phoneNumber = "",
       _sid = "";
-  Car? car;
 
   Profile(this._fname, this._lname, this._email, this._sid, this._phoneNumber,
       this._password);
@@ -56,43 +55,5 @@ class Profile {
 
   setPassword(String password) {
     _password = password;
-  }
-}
-
-class Car {
-  String plate = "", color = "", make = "", model = "";
-
-  Car(this.plate, this.color, this.make, this.model);
-
-  getPlate() {
-    return plate;
-  }
-
-  getColor() {
-    return color;
-  }
-
-  getMake() {
-    return make;
-  }
-
-  getModel() {
-    return model;
-  }
-
-  setPlate(String plate) {
-    this.plate = plate;
-  }
-
-  setColor(String color) {
-    this.color = color;
-  }
-
-  setMake(String make) {
-    this.make = make;
-  }
-
-  setModel(String model) {
-    this.model = model;
   }
 }

@@ -14,6 +14,7 @@ import 'payment.dart';
 import 'QRCode.dart';
 import 'GridView.dart';
 import 'Account_Management/login.dart';
+import 'viewQRCodes.dart';
 
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();

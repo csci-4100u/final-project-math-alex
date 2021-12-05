@@ -7,6 +7,7 @@ import 'package:provider/src/provider.dart';
 import 'Account_Management/account_handler.dart';
 import 'Account_Management/login.dart';
 import 'Account_Management/profile.dart';
+import 'viewQRCodes.dart';
 
 class DashboardPage extends StatefulWidget {
   @override
@@ -108,7 +109,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   color: Colors.black,
                 )),
             onTap: () {
-              _selectedIndex = 2;
+              _selectedIndex = 1;
               _onItemTapped(_selectedIndex);
             },
           ),
@@ -127,7 +128,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   color: Colors.black,
                 )),
             onTap: () {
-              _selectedIndex = 1;
+              _selectedIndex = 2;
               _onItemTapped(_selectedIndex);
             },
           ),
@@ -146,7 +147,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   color: Colors.black,
                 )),
             onTap: () {
-              _selectedIndex = 2;
+              _selectedIndex = 3;
               _onItemTapped(_selectedIndex);
             },
           ),
@@ -158,7 +159,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.logout,
               color: Colors.redAccent,
             ),
-            title: Text("Logout",
+            title: Text("    Logout",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -213,12 +214,19 @@ class _DashboardWidgetState extends State<DashboardWidget> {
         Navigator.push(
           context,
           MaterialPageRoute(
+            builder: (context) => viewQRCodes(),
+          ),
+        );
+      }
+      if (index == 2) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
             builder: (context) => PostAdMainPage(),
           ),
         );
       }
-
-      if (index == 2) {
+      if (index == 3) {
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -226,11 +234,6 @@ class _DashboardWidgetState extends State<DashboardWidget> {
           ),
         );
       }
-
-      if (index == 3) {}
-
-      // this takes you to the homepage
-      // Navigator.popUntil(context, ((route) => route.isFirst));
     });
   }
 }

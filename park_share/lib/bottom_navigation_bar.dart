@@ -6,6 +6,7 @@ import 'package:park_share/post_ad_main.dart';
 import 'package:park_share/GridView.dart';
 
 import 'Account_Management/profile.dart';
+import 'viewQRCodes.dart';
 
 class MyBottomNavigationBar extends StatefulWidget {
   // int? index;
@@ -75,7 +76,7 @@ class _MyBottomNavigationBarState extends State<MyBottomNavigationBar> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => GridPage(),
+            builder: (context) => viewQRCodes(),
           ),
         );
       }
