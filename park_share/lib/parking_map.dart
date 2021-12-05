@@ -8,32 +8,46 @@ import 'package:material_floating_search_bar/material_floating_search_bar.dart';
 import 'package:park_share/parking_location.dart';
 import 'package:park_share/provider_helper.dart';
 import 'package:provider/src/provider.dart';
-import 'GridView.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'bottom_navigation_bar.dart';
+import 'profile.dart';
 
 class ParkingMapPage extends StatefulWidget {
+  final Profile? profile;
+  const ParkingMapPage({Key? key, @required this.profile}) : super(key: key);
   @override
   State<ParkingMapPage> createState() => _ParkingMapPageState();
 }
 
 class _ParkingMapPageState extends State<ParkingMapPage> {
-  LatLng center = LatLng(43.9452, -78.8951);
-  List<ParkingLocation> parkingLocations = [];
-  List<ParkingLocation> parkingSuggestions =
+  String? _selectedParkingName;
+  LatLng _center = LatLng(43.9452, -78.8951);
+  List<ParkingLocation> _parkingLocations = [];
+  List<ParkingLocation> _parkingSuggestions =
       ParkingLocation.generatePredefinedParkingLocations();
+  List<ParkingLocation> _parkingSuggestionsFiltered = [];
   FloatingSearchBarController _barController = FloatingSearchBarController();
   MapController _mapController = MapController();
+  ScrollController _controller = ScrollController();
+  @override
+  void initState() {
+    // TODO: implement initState
+    _parkingSuggestionsFiltered = _searchParking(query: "");
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: Center(
-          child: Text("PARK IT",
-              style: TextStyle(
-                color: Colors.black,
-              )),
-        ),
+        backgroundColor: Colors.teal,
+        centerTitle: true,
+        title: Text("PARK IT",
+            style: GoogleFonts.playfairDisplay(
+              fontStyle: FontStyle.normal,
+              fontWeight: FontWeight.bold,
+              fontSize: 35,
+              color: Colors.white,
+            )),
         actions: [
           IconButton(
             onPressed: () {},
@@ -58,7 +72,7 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
               await _getPlacemark(position.latitude, position.longitude);
           setState(
             () {
-              parkingLocations.add(
+              _parkingLocations.add(
                 ParkingLocation(
                   placemark.first.name!,
                   "${placemark.first.street}, ${placemark.first.locality}, ${placemark.first.postalCode}, ${placemark.first.country}",
@@ -66,9 +80,9 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                   "",
                 ),
               );
-              print(parkingLocations.last.toString());
-              print(parkingLocations.length);
-              _mapController.move(parkingLocations.last.latLng, 16);
+              print(_parkingLocations.last.toString());
+              print(_parkingLocations.length);
+              _mapController.move(_parkingLocations.last.latLng, 16);
             },
           );
         },
@@ -95,18 +109,23 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
       physics: BouncingScrollPhysics(),
       //axisAlignment: isPortrait ? 0.0 : -1.0,
       openAxisAlignment: 0.0,
+      title: Text(
+          context.watch<ProviderHelper>().getTitle ?? 'Enter Parking Name'),
       //width: isPortrait ? 600 : 500,
       onQueryChanged: (query) {
-        // Call your model, bloc, controller here.
+        setState(() {
+          _parkingSuggestionsFiltered = _searchParking(query: query);
+        });
       },
       onSubmitted: (query) {
-        print(query);
+        //print(query);
+        if (_parkingSuggestionsFiltered.contains(query)) {}
       },
       actions: [
         FloatingSearchBarAction(
           showIfOpened: false,
           child: CircularButton(
-            icon: const Icon(Icons.place),
+            icon: Icon(Icons.place),
             onPressed: () {},
           ),
         ),
@@ -117,35 +136,56 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
       builder: (context, transition) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(30),
-          child: Material(
-              color: Colors.white,
-              elevation: 4.0,
-              child: ListView.separated(
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      minLeadingWidth: 10,
-                      leading: Icon(Icons.location_pin),
-                      title: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(parkingSuggestions[index].name),
-                      ),
-                      onTap: () {
-                        _barController.close();
-                        context
-                                .read<ProviderHelper>()
-                                .setCurrentParkingLocation =
-                            parkingSuggestions[index];
-                        _mapController.move(
-                            parkingSuggestions[index].latLng, 18);
-                      },
-                    );
-                  },
-                  separatorBuilder: (BuildContext context, int index) =>
-                      Divider(
-                        thickness: 2.0,
-                      ),
-                  itemCount: parkingSuggestions.length)),
+          child: Wrap(
+            children: [
+              Container(
+                constraints: BoxConstraints.loose(Size.fromHeight(225)),
+                decoration: BoxDecoration(
+                  color: Colors.teal.withOpacity(0.5),
+                  backgroundBlendMode: BlendMode.darken,
+                ),
+                child: ListView.separated(
+                    controller: _controller,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        minLeadingWidth: 10,
+                        leading: Icon(
+                          Icons.location_pin,
+                          color: Colors.white,
+                        ),
+                        title: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            _parkingSuggestionsFiltered[index].name,
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        onTap: () {
+                          _barController.close();
+                          context
+                                  .read<ProviderHelper>()
+                                  .setCurrentParkingLocation =
+                              _parkingSuggestionsFiltered[index];
+                          context.read<ProviderHelper>().setTiltle =
+                              _parkingSuggestions[index].name;
+                          _mapController.move(
+                              _parkingSuggestionsFiltered[index].latLng, 18);
+                          _selectedParkingName =
+                              _parkingSuggestionsFiltered[index].name;
+                        },
+                      );
+                    },
+                    separatorBuilder: (BuildContext context, int index) =>
+                        Divider(
+                          thickness: 2.0,
+                        ),
+                    itemCount: _parkingSuggestionsFiltered.length),
+              )
+            ],
+          ),
         );
       },
     );
@@ -155,8 +195,10 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
     return FlutterMap(
       mapController: _mapController,
       options: MapOptions(
-        onTap: (tapPosition, point) {},
-        center: center,
+        onTap: (tapPosition, point) async {
+          print(await _getPlacemark(point.latitude, point.longitude));
+        },
+        center: _center,
         maxZoom: 26.0,
         zoom: 16.0,
         minZoom: 12.0,
@@ -171,15 +213,14 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
             "id": "mapbox.mapbox-streets-v8"
           },
         ),
-        MarkerLayerOptions(markers: [
-          Marker(
-            point: context
-                .watch<ProviderHelper>()
-                .getCurrentParkingLocation
-                .latLng,
+        MarkerLayerOptions(
+            markers: List.generate(_parkingSuggestions.length, (index) {
+          return Marker(
+            point: _parkingSuggestions[index].latLng,
             builder: (context) {
               return IconButton(
                   onPressed: () {
+                    _mapController.move(_parkingSuggestions[index].latLng, 18);
                     showModalBottomSheet(
                       constraints: BoxConstraints.expand(height: 220),
                       context: context,
@@ -190,12 +231,12 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                   },
                   icon: Icon(
                     Icons.location_pin,
-                    color: Colors.red,
+                    color: Colors.orange,
                     size: 25,
                   ));
             },
-          )
-        ]),
+          );
+        })),
       ],
     );
   }
@@ -332,12 +373,7 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
                           ),
                         ),
                       ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => GridPage()),
-                        );
-                      },
+                      onPressed: () {},
                       child: Text(
                         "Select this Location",
                         textAlign: TextAlign.center,
@@ -357,57 +393,15 @@ class _ParkingMapPageState extends State<ParkingMapPage> {
       onClosing: () {},
     );
   }
-}
 
-class MyBottomNavigationBar extends StatefulWidget {
-  @override
-  _MyBottomNavigationBarState createState() => _MyBottomNavigationBarState();
-}
-
-class _MyBottomNavigationBarState extends State<MyBottomNavigationBar> {
-  int _currentIndex = 0;
-  @override
-  Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      currentIndex: _currentIndex,
-      onTap: (value) {
-        setState(() {
-          _currentIndex = value;
-        });
-      },
-      items: [
-        BottomNavigationBarItem(
-          icon: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Icon(
-              Icons.home_outlined,
-              color: Colors.black,
-            ),
-          ),
-          label: "",
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(
-            Icons.list_alt_rounded,
-            color: Colors.black,
-          ),
-          label: "",
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(
-            Icons.add_circle_outline,
-            color: Colors.black,
-          ),
-          label: "",
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(
-            Icons.person_outline_outlined,
-            color: Colors.black,
-          ),
-          label: "",
-        ),
-      ],
-    );
+  List<ParkingLocation> _searchParking({required String query}) {
+    if ((query.isEmpty != true) && (query != "")) {
+      return _parkingSuggestions
+          .where((element) =>
+              element.name.contains(RegExp(query, caseSensitive: false)))
+          .toList();
+    } else {
+      return _parkingSuggestions;
+    }
   }
 }

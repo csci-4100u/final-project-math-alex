@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/account_handler.dart';
 import 'package:park_share/dashboard.dart';
 import 'post_ad_main.dart';
 import 'package:park_share/parking_map.dart';
@@ -12,13 +13,16 @@ import 'dashboard.dart';
 import 'payment.dart';
 import 'QRCode.dart';
 import 'GridView.dart';
-import '/Account_Management/login.dart';
+import 'login.dart';
 
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   runApp(MultiProvider(
-    providers: [ChangeNotifierProvider(create: (_) => ProviderHelper())],
+    providers: [
+      ChangeNotifierProvider(create: (_) => ProviderHelper()),
+      ChangeNotifierProvider(create: (_) => AccountHandler.accountHandler)
+    ],
     child: MyApp(),
   ));
 }

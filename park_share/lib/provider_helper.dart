@@ -10,6 +10,14 @@ class ProviderHelper with ChangeNotifier {
     LatLng(43.9452, -78.8951),
     "images/founders1.png",
   );
+  String? _title;
+  String? get getTitle {
+    return _title;
+  }
+
+  set setTiltle(String title) {
+    _title = title;
+  }
 
   ParkingLocation get getCurrentParkingLocation {
     return _currentParkingLocation;

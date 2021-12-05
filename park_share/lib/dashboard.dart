@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:park_share/Account_Management/login.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_main.dart';
-import 'package:park_share/Account_Management/account_details.dart';
+import 'package:park_share/account_details.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:park_share/Account_Management/profile.dart';
+import 'package:provider/src/provider.dart';
+import 'account_handler.dart';
+import 'login.dart';
+import 'profile.dart';
 
 class DashboardPage extends StatefulWidget {
-  final Profile? profile;
-  const DashboardPage({Key? key, @required this.profile}) : super(key: key);
-
   @override
   _DashboardPageState createState() => _DashboardPageState();
 }
@@ -33,7 +32,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       body: Container(
         child: DashboardWidget(
-          profile: widget.profile,
+          profile: context.watch<AccountHandler>().getProfile!,
         ),
         decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1)),
       ),
@@ -159,7 +158,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
               Icons.logout,
               color: Colors.redAccent,
             ),
-            title: Text("    Logout",
+            title: Text("Logout",
                 style: GoogleFonts.playfairDisplay(
                   fontStyle: FontStyle.normal,
                   fontSize: 16,
@@ -168,6 +167,10 @@ class _DashboardWidgetState extends State<DashboardWidget> {
             onTap: () {
               _selectedIndex = 4;
               _onItemTapped(_selectedIndex);
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => LoginPage()),
+                  (route) => false);
             },
           ),
         ),
@@ -208,15 +211,6 @@ class _DashboardWidgetState extends State<DashboardWidget> {
 
       // this takes you to the homepage
       // Navigator.popUntil(context, ((route) => route.isFirst));
-
-      if (index == 4) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => LoginPage(),
-          ),
-        );
-      }
     });
   }
 }

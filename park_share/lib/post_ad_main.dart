@@ -6,12 +6,11 @@ import 'package:park_share/dashboard.dart';
 import 'package:park_share/parking_map.dart';
 import 'package:park_share/post_ad_helper.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import '/Account_Management/account_details.dart';
+import 'account_details.dart';
 import 'dart:io';
 import 'dart:ui';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/rendering.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class PostAdMainPage extends StatefulWidget {
   const PostAdMainPage({Key? key}) : super(key: key);
@@ -41,7 +40,7 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
         appBar: AppBar(
           backgroundColor: Colors.teal,
           centerTitle: true,
-          title: Text("POST AD",
+          title: Text("PARK IT",
               style: GoogleFonts.playfairDisplay(
                 fontStyle: FontStyle.normal,
                 fontWeight: FontWeight.bold,
@@ -129,7 +128,7 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const DashboardPage(),
+        builder: (context) => DashboardPage(),
       ),
     );
   }
@@ -193,30 +192,19 @@ class _PostAdWidgetState extends State<PostAdWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          SizedBox(
-            height: 30,
-          ),
           Container(
-            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
-            child: TextFormField(
-              controller: titleinput,
-              decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                filled: true,
-                fillColor: Colors.white,
-                label: Text("TITLE"),
-                border: OutlineInputBorder(),
-                floatingLabelBehavior: FloatingLabelBehavior.auto,
-                hintText: 'Enter the title for your ad',
+            padding: const EdgeInsets.fromLTRB(0.0, 20.0, 0.0, 10.0),
+            child: Text(
+              "POST AD",
+              style: GoogleFonts.playfairDisplay(
+                fontStyle: FontStyle.normal,
+                fontWeight: FontWeight.bold,
+                fontSize: 25,
+                color: Colors.black,
               ),
-              validator: (String? value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter a valid text';
-                }
-                return null;
-              },
             ),
           ),
+          //const Text("LOCATION", textAlign: TextAlign.left,),
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: DropdownButtonFormField(
@@ -247,6 +235,27 @@ class _PostAdWidgetState extends State<PostAdWidget> {
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: TextFormField(
+              controller: titleinput,
+              decoration: const InputDecoration(
+                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                filled: true,
+                fillColor: Colors.white,
+                label: Text("TITLE"),
+                border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                hintText: 'Enter the title for your ad',
+              ),
+              validator: (String? value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter a valid text';
+                }
+                return null;
+              },
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: TextFormField(
               controller: phoneinput,
               decoration: const InputDecoration(
                 filled: true,
@@ -259,6 +268,26 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               validator: (String? value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a valid telephone number';
+                }
+                return null;
+              },
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
+            child: TextFormField(
+              controller: noteinput,
+              decoration: const InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+                label: Text("NOTE"),
+                border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                hintText: 'Enter a brief memo for your ad',
+              ),
+              validator: (String? value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter a valid text';
                 }
                 return null;
               },
@@ -349,6 +378,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
               },
             ),
           ),
+
           Container(
             padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
             child: TextFormField(
@@ -441,28 +471,6 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             ),
           ),
           Container(
-            padding: const EdgeInsets.fromLTRB(40.0, 8.0, 40.0, 8.0),
-            child: TextFormField(
-              controller: noteinput,
-              decoration: const InputDecoration(
-                contentPadding:
-                    EdgeInsets.symmetric(vertical: 45.0, horizontal: 10.0),
-                filled: true,
-                fillColor: Colors.white,
-                label: Text("COMMENTS"),
-                border: OutlineInputBorder(),
-                floatingLabelBehavior: FloatingLabelBehavior.auto,
-                hintText: 'Enter a brief memo for your ad',
-              ),
-              validator: (String? value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter a valid text';
-                }
-                return null;
-              },
-            ),
-          ),
-          Container(
               child: RepaintBoundary(
                   key: Keys.QRCodeKey,
                   child: QrImage(
@@ -471,7 +479,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                     size: 220,
                     gapless: false,
                   ))),
-          Text("QR Code will be updated based on your input"),
+
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16.0),
             child: ElevatedButton(
@@ -512,14 +520,12 @@ class _PostAdWidgetState extends State<PostAdWidget> {
 
                 //Navigator.pop(context);
               },
-              child: Text(
+              child: const Text(
                 '            POST AD            ',
-                style: GoogleFonts.playfairDisplay(
-                  fontStyle: FontStyle.normal,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 25,
-                  color: Colors.white,
-                ),
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold),
               ),
             ),
           ),
