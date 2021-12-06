@@ -26,15 +26,6 @@ class NotificationApi {
         onSelectNotification: selectNotification);
   }
 
-  Future<String?> selectNotification(String? payload) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ViewQrCodes(),
-      ),
-    );
-  }
-
   Future showNotification() async {
     var android = AndroidNotificationDetails("channelId", "channelName",
         priority: Priority.high, importance: Importance.max);
@@ -42,5 +33,14 @@ class NotificationApi {
     await notification.show(100, "Success!",
         "Your ad has successfully been posted", platformDetails,
         payload: "demo");
+  }
+
+  Future<String?> selectNotification(String? payload) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ViewQrCodes(),
+      ),
+    );
   }
 }

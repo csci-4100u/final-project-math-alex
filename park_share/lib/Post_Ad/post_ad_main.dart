@@ -17,17 +17,13 @@ import 'notification.dart';
 String userID = "";
 
 class PostAdMainPage extends StatefulWidget {
-  // const PostAdMainPage({Key? key}) : super(key: key);
-
   final String pageTitle = "PARK IT";
-
   @override
   _PostAdMainPageState createState() => _PostAdMainPageState();
 }
 
 class _PostAdMainPageState extends State<PostAdMainPage> {
   int _selectedIndex = 2;
-
   @override
   Widget build(BuildContext context) {
     userID = context.watch<AccountHandler>().getProfile!.getSid();
@@ -39,7 +35,6 @@ class _PostAdMainPageState extends State<PostAdMainPage> {
         textTheme: GoogleFonts.playfairDisplayTextTheme(
           Theme.of(context).textTheme,
         ),
-        //fontFamily:
       ),
       home: Scaffold(
         appBar: AppBar(
@@ -125,7 +120,6 @@ class _PostAdWidgetState extends State<PostAdWidget> {
             child: TextFormField(
               controller: titleinput,
               decoration: const InputDecoration(
-                //contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                 filled: true,
                 fillColor: Colors.white,
                 label: Text("TITLE"),
@@ -183,7 +177,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                 hintText: 'Enter your contact number',
               ),
               validator: (String? value) {
-                if (value == null || value.isEmpty) {
+                if (value == null || value.isEmpty || value.length != 10) {
                   return 'Please enter a valid telephone number';
                 }
                 return null;
@@ -405,20 +399,16 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                   backgroundColor:
                       MaterialStateProperty.all<Color>(Colors.teal)),
               onPressed: () {
-                print(phoneFormating(phoneinput.text));
                 // Validate returns true if the form is valid, or false otherwise.
-                if (ad_post_formKey.currentState!.validate()) {
+                if (ad_post_formKey.currentState!.validate() &
+                    (phoneinput.text.length == 10)) {
                   // If the form is valid, display a snackbar. In the real world,
                   // you'd often call a server or save the information in a database.
-
                   setState(() {
                     NotificationApi(context).showNotification();
-                    print(2);
 
                     QRCodeToImage(
                         selectedLot.toString() + rateinput.text + userID);
-
-                    print(FireBaseHelper.fbHelper.QRCodeLink);
 
                     FireBaseHelper.fbHelper.postAd(
                         selectedLot.toString(),
@@ -444,9 +434,11 @@ class _PostAdWidgetState extends State<PostAdWidget> {
                     ),
                   );
                 } else {
+                  // if the form is not filled out correctly display a snackbar to fill out the form correctly
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                        content: Text('Make sure to fill out all the fields.')),
+                        content: Text(
+                            'Make sure to fill out all the fields properly.')),
                   );
                 }
               },

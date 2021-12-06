@@ -12,8 +12,10 @@ class _MyHomePageState extends State<Payment> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        // to avoid overflow when keyboard is open
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
+            //removes back arrow
             automaticallyImplyLeading: false,
             centerTitle: true,
             elevation: 5,
@@ -44,7 +46,6 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
   TextEditingController _controllerfour = TextEditingController();
 
   final _paymentKey = GlobalKey<FormState>();
-
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -86,7 +87,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                 color: Colors.black,
               ),
             ),
-            //                contains list of payment options
+            //contains list of payment options
             child: Column(
               children: <Widget>[
                 //VISA
@@ -176,9 +177,11 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
             padding: EdgeInsets.fromLTRB(30, 20, 30, 00),
             child: TextFormField(
               inputFormatters: [
+                // allows for a max of 16 characters
                 new LengthLimitingTextInputFormatter(16),
               ],
               validator: (value) {
+                // requires 16 characters
                 if (value == null || value.isEmpty || value.length < 16) {
                   return 'Required Field';
                 }
@@ -266,7 +269,7 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
               width: 30,
             ),
           ]),
-
+          // back button that pops to previous screen
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -293,12 +296,14 @@ class _ScaffoldBodyContentState extends State<ScaffoldBodyContent> {
                 height: 50,
                 child: ElevatedButton(
                     onPressed: () {
+                      // makes sure a payment card is selected
                       if (_selectedCard == 0) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                              content: Text('Please select payment method.')),
+                              content: Text('Please select a payment card.')),
                         );
                       }
+                      // proceeds to next page
                       if (_paymentKey.currentState!.validate() &
                           (_selectedCard > 0)) {
                         Navigator.push(

@@ -60,6 +60,7 @@ class _CheckoutState extends State<Checkout> {
                       children: [
                         Padding(
                           padding: EdgeInsets.fromLTRB(20, 15, 20, 8),
+                          // title
                           child: Text(
                             "Payment Summary",
                             style: GoogleFonts.playfairDisplay(
@@ -71,17 +72,21 @@ class _CheckoutState extends State<Checkout> {
                             textAlign: TextAlign.center,
                           ),
                         ),
+                        // Parking lot
                         ListTile(
                           title: Text("Parking Lot: "),
-                          trailing: Text(SelectedAd[0].ParkingLot),
+                          subtitle: Text(SelectedAd[0].ParkingLot),
                         ),
+                        // from date and time
                         ListTile(
                           title: Text("From"),
                           subtitle: Text(SelectedAd[0].AvaiableFrom),
                         ),
+                        // till date and time
                         ListTile(
                             title: Text("To"),
                             subtitle: Text(SelectedAd[0].AvaiableTill)),
+                        // divider to separate parking information from payment information
                         Divider(
                           thickness: 2,
                           color: Colors.grey,
@@ -93,6 +98,7 @@ class _CheckoutState extends State<Checkout> {
                           padding: EdgeInsets.fromLTRB(0, 15, 0, 0),
                           child: ListTile(
                               title: Text("Credit Card"),
+                              // prints the last 2 digits of the user's card
                               trailing: Text(
                                   "******${widget.card.substring(16 - 2)}"),
                               subtitle: Text(
@@ -134,11 +140,19 @@ class _CheckoutState extends State<Checkout> {
                     height: 55,
                     child: ElevatedButton(
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Purchase confirmed')),
-                          );
-                          ads.doc(SelectedAd[0].DocumentID).update(
-                              {"Available": false, "UserBought": userId});
+                          //  updates the ad to be unavailable,
+                          //  and labels the user's id as the buyer
+
+                          ads.doc(SelectedAd[0].DocumentID).update({
+                            "Available": false,
+                            "UserBought": userId
+                          }).then((value) =>
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text('Purchase confirmed')),
+                              ));
+
+                          //  navigate to the QR page
                           Navigator.push(
                             context,
                             MaterialPageRoute(
