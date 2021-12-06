@@ -6,7 +6,7 @@ import 'package:park_share/Parking_map/route.dart' as r;
 
 class ProviderHelper with ChangeNotifier {
   String? _title;
-  // r.Route _route = r.Route([LatLng(0.0, 0.0)], [""], 2.0);
+  LatLng? _center;
 
   ParkingLocation _currentParkingLocation = ParkingLocation(
     "Founders Lot 1",
@@ -15,19 +15,12 @@ class ProviderHelper with ChangeNotifier {
     "images/founders1.png",
   );
 
+  r.Route? _route;
+
   set setCurrentParkingLocation(ParkingLocation parkingLocation) {
     _currentParkingLocation = parkingLocation;
     notifyListeners();
   }
-
-  // r.Route get getRoute {
-  //   return _route;
-  // }
-
-  // set setRoute(r.Route route) {
-  //   _route = route;
-  //   notifyListeners();
-  // }
 
   String? get getTitle {
     return _title;
@@ -35,6 +28,15 @@ class ProviderHelper with ChangeNotifier {
 
   set setTiltle(String title) {
     _title = title;
+  }
+
+  r.Route? get getRoute {
+    return _route;
+  }
+
+  set setRoute(r.Route route) {
+    _route = route;
+    notifyListeners();
   }
 
   ParkingLocation get getCurrentParkingLocation {

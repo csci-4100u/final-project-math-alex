@@ -20,12 +20,23 @@ class MapBuilder extends StatefulWidget {
 }
 
 class _MapBuilderState extends State<MapBuilder> {
-  r.Route? route;
+  String? _selectedParkingName;
   LatLng _center = LatLng(43.9452, -78.8951);
+  List<ParkingLocation> _parkingLocations = [];
   List<ParkingLocation> _parkingSuggestions =
       ParkingLocation.generatePredefinedParkingLocations();
+  List<ParkingLocation> _parkingSuggestionsFiltered = [];
+  FloatingSearchBarController _barController = FloatingSearchBarController();
   MapController _mapController = MapController();
+  ScrollController _controller = ScrollController();
+  r.Route? route;
   ScrollController scrollController = ScrollController();
+
+  void initState() {
+    // TODO: implement initState
+    _parkingSuggestionsFiltered = _searchParking(query: "");
+  }
+
   @override
   Widget build(BuildContext context) {
     HttpHelper httpHelper = context.watch<HttpHelper>();
@@ -40,24 +51,17 @@ class _MapBuilderState extends State<MapBuilder> {
                 context.watch<HttpHelper>().getDestination!.latitude,
                 context.watch<HttpHelper>().getDestination!.longitude),
             builder: (BuildContext context, AsyncSnapshot snapshot) {
-              // context.read<ProviderHelper>().setRoute = snapshot.data;
-              // r.Route route = context.watch<ProviderHelper>().getRoute;
-              //print(snapshot.data);
               route = snapshot.data;
-              print("PPPPPPP");
-              print(route);
-              print("PPPPPPP");
               if (!snapshot.hasData) {
                 return Center(child: CircularProgressIndicator());
               }
-              // print(snapshot.data);
               return FlutterMap(
                 options: MapOptions(
                   onTap: (tapPosition, point) async {},
                   center: _center,
-                  //maxZoom: 26.0,
+                  maxZoom: 26.0,
                   zoom: 10.0,
-                  //minZoom: 12.0,
+                  minZoom: 8.0,
                 ),
                 layers: [
                   TileLayerOptions(
@@ -111,59 +115,34 @@ class _MapBuilderState extends State<MapBuilder> {
               ;
             },
           ),
-
-          // SizedBox.expand(child: DraggableScrollableSheet(builder:
-          //     (BuildContext context, ScrollController scrollController) {
-          //   return Container(
-          //     color: Colors.teal.withOpacity(0.5),
-          //     child: ListView.builder(
-          //       controller: scrollController,
-          //       itemCount: route!.getInstructions!.length,
-          //       itemBuilder: (BuildContext context, int index) {
-          //         return ListTile(
-          //             title: Text(
-          //           "${index + 1}.${route!.getInstructions![index]}",
-          //         ));
-          //       },
-          //     ),
-          //   );
-          // }))
-          // DraggableScrollableSheet(
-          //   builder: (context, scrollController) {
-          //     return SingleChildScrollView(
-          //       controller: scrollController,
-          //       child: GestureDetector(
-          //         onDoubleTap: () => scrollController,
-          //         child: Container(
-          //           color: Colors.teal,
-          //           child: Column(
-          //             crossAxisAlignment: CrossAxisAlignment.start,
-          //             children: List.generate(
-          //               route!.getInstructions!.length,
-          //               (index) {
-          //                 return Text(
-          //                   "${index + 1}.${route!.getInstructions![index]}",
-          //                 );
-          //               },
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //     );
-          //   },
-          // ),
-          // Container(
-          //   child: Column(
-          //     children: List.generate(
-          //       providerHelper.getRoute!.getInstructions.length,
-          //       (index) {
-          //         return Text(
-          //           "${index + 1}.${providerHelper.getRoute!.getInstructions[index]}",
-          //         );
-          //       },
-          //     ),
-          //   ),
-          // )
+          FutureBuilder(
+            future: HttpHelper.getRoute(
+                context.watch<HttpHelper>().getSource!.latitude,
+                context.watch<HttpHelper>().getSource!.longitude,
+                context.watch<HttpHelper>().getDestination!.latitude,
+                context.watch<HttpHelper>().getDestination!.longitude),
+            builder: (BuildContext context, AsyncSnapshot snapshot) {
+              if (!snapshot.hasData) {
+                return Center(child: CircularProgressIndicator());
+              }
+              return SizedBox.expand(child: DraggableScrollableSheet(builder:
+                  (BuildContext context, ScrollController scrollController) {
+                return Container(
+                  color: Colors.teal.withOpacity(0.5),
+                  child: ListView.builder(
+                    controller: scrollController,
+                    itemCount: snapshot.data.getInstructions.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return ListTile(
+                          title: Text(
+                        "${index + 1}.${snapshot.data.getInstructions[index]}",
+                      ));
+                    },
+                  ),
+                );
+              }));
+            },
+          ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -174,7 +153,7 @@ class _MapBuilderState extends State<MapBuilder> {
                     //iconSize: 50,
                     onPressed: () {
                       context.read<HttpHelper>().setPoly = false;
-                      setState(() {});
+                      Navigator.pop(context);
                     },
                     icon: CircleAvatar(
                       child: Icon(
@@ -189,60 +168,165 @@ class _MapBuilderState extends State<MapBuilder> {
         ],
       );
     }
-    return FlutterMap(
-      mapController: _mapController,
-      options: MapOptions(
-        onTap: (tapPosition, point) async {},
-        center: _center,
-        maxZoom: 26.0,
-        zoom: 16.0,
-        minZoom: 12.0,
-      ),
-      layers: [
-        TileLayerOptions(
-          urlTemplate: HttpHelper.urlTemplate,
-          additionalOptions: {
-            "accessToken": HttpHelper.acces_token,
-            "id": HttpHelper.id,
-          },
-        ),
-        MarkerLayerOptions(
-          markers: List.generate(
-            _parkingSuggestions.length,
-            (index) {
-              return Marker(
-                point: _parkingSuggestions[index].latLng,
-                builder: (context) {
-                  return IconButton(
-                      onPressed: () {
-                        HttpHelper httpHelper = context.read<HttpHelper>();
-                        httpHelper.setDestination =
-                            _parkingSuggestions[index].latLng;
-                        _mapController.move(
-                            _parkingSuggestions[index].latLng, 18);
-                        context
-                                .read<ProviderHelper>()
-                                .setCurrentParkingLocation =
-                            _parkingSuggestions[index];
-                        showModalBottomSheet(
-                          constraints: BoxConstraints.expand(height: 220),
-                          context: context,
-                          builder: (context) {
-                            return BottomSheetMap();
-                          },
-                        );
-                      },
-                      icon: Icon(
-                        Icons.location_pin,
-                        color: Colors.orange,
-                        size: 25,
-                      ));
-                },
-              );
-            },
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        FlutterMap(
+          mapController: _mapController,
+          options: MapOptions(
+            onTap: (tapPosition, point) async {},
+            center: _center,
+            maxZoom: 26.0,
+            zoom: 16.0,
+            minZoom: 12.0,
           ),
+          layers: [
+            TileLayerOptions(
+              urlTemplate: HttpHelper.urlTemplate,
+              additionalOptions: {
+                "accessToken": HttpHelper.acces_token,
+                "id": HttpHelper.id,
+              },
+            ),
+            MarkerLayerOptions(
+              markers: List.generate(
+                _parkingSuggestions.length,
+                (index) {
+                  return Marker(
+                    point: _parkingSuggestions[index].latLng,
+                    builder: (context) {
+                      return IconButton(
+                          onPressed: () {
+                            HttpHelper httpHelper = context.read<HttpHelper>();
+                            httpHelper.setDestination =
+                                _parkingSuggestions[index].latLng;
+                            _mapController.move(
+                                _parkingSuggestions[index].latLng, 18);
+                            context
+                                    .read<ProviderHelper>()
+                                    .setCurrentParkingLocation =
+                                _parkingSuggestions[index];
+                            showModalBottomSheet(
+                              constraints: BoxConstraints.expand(height: 220),
+                              context: context,
+                              builder: (context) {
+                                return BottomSheetMap();
+                              },
+                            );
+                          },
+                          icon: Icon(
+                            Icons.location_pin,
+                            color: Colors.orange,
+                            size: 25,
+                          ));
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
         ),
+        FloatingSearchBar(
+          transitionDuration: Duration(milliseconds: 500),
+          debounceDelay: Duration(milliseconds: 500),
+          transitionCurve: Curves.bounceIn,
+          transition: CircularFloatingSearchBarTransition(),
+          controller: _barController,
+          hint: 'Search for Parking',
+          scrollPadding: EdgeInsets.only(top: 10, bottom: 30),
+          physics: BouncingScrollPhysics(),
+          openAxisAlignment: 0.0,
+          title: Text(
+              context.watch<ProviderHelper>().getTitle ?? 'Enter Parking Name'),
+          onQueryChanged: (query) {
+            setState(() {
+              _parkingSuggestionsFiltered = _searchParking(query: query);
+            });
+          },
+          onSubmitted: (query) {
+            if (_parkingSuggestionsFiltered.contains(query)) {}
+          },
+          actions: [
+            FloatingSearchBarAction(
+              showIfOpened: false,
+              child: CircularButton(
+                icon: Icon(Icons.place),
+                onPressed: () {},
+              ),
+            ),
+            FloatingSearchBarAction.searchToClear(
+              showIfClosed: false,
+            ),
+          ],
+          builder: (context, transition) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: Wrap(
+                children: [
+                  Container(
+                    constraints: BoxConstraints.loose(Size.fromHeight(225)),
+                    decoration: BoxDecoration(
+                      color: Colors.teal.withOpacity(0.5),
+                      backgroundBlendMode: BlendMode.darken,
+                    ),
+                    child: ListView.separated(
+                        controller: _controller,
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          return ListTile(
+                            minLeadingWidth: 10,
+                            leading: Icon(
+                              Icons.location_pin,
+                              color: Colors.white,
+                            ),
+                            title: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                _parkingSuggestionsFiltered[index].name,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            onTap: () {
+                              _barController.close();
+                              context
+                                      .read<ProviderHelper>()
+                                      .setCurrentParkingLocation =
+                                  _parkingSuggestionsFiltered[index];
+                              context.read<ProviderHelper>().setTiltle =
+                                  _parkingSuggestions[index].name;
+                              _mapController.move(
+                                  _parkingSuggestionsFiltered[index].latLng,
+                                  18);
+                              _selectedParkingName =
+                                  _parkingSuggestionsFiltered[index].name;
+                            },
+                          );
+                        },
+                        separatorBuilder: (BuildContext context, int index) =>
+                            Divider(
+                              thickness: 2.0,
+                            ),
+                        itemCount: _parkingSuggestionsFiltered.length),
+                  )
+                ],
+              ),
+            );
+          },
+        )
       ],
     );
+  }
+
+  List<ParkingLocation> _searchParking({required String query}) {
+    if ((query.isEmpty != true) && (query != "")) {
+      return _parkingSuggestions
+          .where((element) =>
+              element.name.contains(RegExp(query, caseSensitive: false)))
+          .toList();
+    } else {
+      return _parkingSuggestions;
+    }
   }
 }

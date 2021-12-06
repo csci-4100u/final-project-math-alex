@@ -19,7 +19,7 @@ class Route {
     _path = path;
   }
 
-  List<String>? get getInstructions {
+  List<String> get getInstructions {
     return _instructions;
   }
 

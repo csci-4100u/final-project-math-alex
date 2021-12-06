@@ -129,14 +129,14 @@ class _QRCodePageState extends State<QRCodePage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('Address: ',
+                  Text('Contact #: ',
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: Colors.black,
                       )),
-                  Text(SelectedAd[0].ParkingLot,
+                  Text(SelectedAd[0].PhoneNumber,
                       style: GoogleFonts.playfairDisplay(
                         fontStyle: FontStyle.normal,
                         fontSize: 14,
@@ -149,9 +149,6 @@ class _QRCodePageState extends State<QRCodePage> {
               ),
               Text(
                 "Ad Note: ${SelectedAd[0].UserComments}",
-              ),
-              Text(
-                "Contact Number: ${SelectedAd[0].PhoneNumber}",
               ),
               Container(
                 margin: EdgeInsets.fromLTRB(0, 30, 0, 10),

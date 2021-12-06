@@ -73,9 +73,6 @@ class HttpHelper with ChangeNotifier {
     var data = jsonDecode(response.body);
     List<dynamic> maneuvers = data["routes"].first['legs'].first['steps'];
     List<dynamic> coordinates = data["routes"].first['geometry']['coordinates'];
-
-    //print(data["routes"].first['legs'].first['steps'].first['maneuver']);
-
     for (var item in maneuvers) {
       instructions.add(item['maneuver']['instruction']);
     }

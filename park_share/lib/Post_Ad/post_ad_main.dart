@@ -100,7 +100,7 @@ class _PostAdWidgetState extends State<PostAdWidget> {
     DropdownMenuItem(
         child: Text("Commencement Lot"), value: "Commencement Lot"),
     DropdownMenuItem(
-        child: Text("Simcoe Vilaage Lot"), value: "Simcoe Vilaage Lot"),
+        child: Text("Simcoe Village Lot"), value: "Simcoe Village Lot"),
     DropdownMenuItem(child: Text("Mary Street"), value: "Mary Street"),
   ];
 

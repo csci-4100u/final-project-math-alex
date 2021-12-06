@@ -32,12 +32,12 @@ class ParkingLocation {
           LatLng(43.9480, -78.8989),
           "images/founders3.png"),
       ParkingLocation(
-          "Founders Lot 4 (Campus Ice Centre)",
+          "Founders Lot 4",
           "Campus Ice Center, 2200 Simcoe St N, Oshawa, ON L1H 7K4, Canada",
           LatLng(43.9499, -78.8979),
           "images/founders4.png"),
       ParkingLocation(
-          "Founders Lot 5 (North Ice Centre Lot)",
+          "Founders Lot 5",
           "Simcoe Southbound @ Northern Dancer, Oshawa, ON L0B, Canada",
           LatLng(43.9519, -78.8989),
           "images/founders5.png"),

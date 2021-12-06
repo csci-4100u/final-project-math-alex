@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:park_share/ParkingLot_Information/list_view_ads.dart';
 import 'package:park_share/Parking_map/http_helper.dart';
+import 'package:park_share/Parking_map/map_builder.dart';
 import 'package:park_share/Parking_map/provider_helper.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
@@ -14,20 +15,30 @@ class BottomSheetMap extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomSheet(
       builder: (context) {
-        return Column(
-          children: [
-            Card(
-              color: Colors.teal.withOpacity(0.5),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
+        return Container(
+          decoration: BoxDecoration(color: Colors.teal.withOpacity(0.1)),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 25, 0, 25),
                 child: Row(
                   children: [
                     SizedBox(
                       width: 20,
                     ),
                     Container(
-                      height: 100,
-                      width: 100,
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.5),
+                            spreadRadius: 5,
+                            blurRadius: 7,
+                            offset: Offset(0, 3), // changes position of shadow
+                          ),
+                        ],
+                      ),
                       child: Image.asset(
                         context
                             .watch<ProviderHelper>()
@@ -55,7 +66,7 @@ class BottomSheetMap extends StatelessWidget {
                                 color: Colors.black,
                               )),
                           Padding(
-                            padding: const EdgeInsets.only(),
+                            padding: const EdgeInsets.only(top: 2.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -91,57 +102,58 @@ class BottomSheetMap extends StatelessWidget {
                               ],
                             ),
                           ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                ElevatedButton(
+                                  style: ButtonStyle(
+                                    fixedSize: MaterialStateProperty.all<Size>(
+                                        Size(200, 40)),
+                                    backgroundColor:
+                                        MaterialStateProperty.all<Color>(
+                                            Colors.teal[600]!),
+                                    shape: MaterialStateProperty.all<
+                                        RoundedRectangleBorder>(
+                                      RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(10.0),
+                                      ),
+                                    ),
+                                  ),
+                                  onPressed: () async {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            ListOfAvalaibleAds(context
+                                                .watch<ProviderHelper>()
+                                                .getCurrentParkingLocation
+                                                .name),
+                                      ),
+                                    );
+                                  },
+                                  child: Text(
+                                    "Browse Parking Lot",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 17),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                )
+                              ],
+                            ),
+                          )
                         ],
                       ),
-                    )
-                  ],
-                ),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(5.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      style: ButtonStyle(
-                        fixedSize:
-                            MaterialStateProperty.all<Size>(Size(200, 60)),
-                        backgroundColor:
-                            MaterialStateProperty.all<Color>(Colors.teal[600]!),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                        ),
-                      ),
-                      onPressed: () async {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ListOfAvalaibleAds(context
-                                .watch<ProviderHelper>()
-                                .getCurrentParkingLocation
-                                .name),
-                          ),
-                        );
-                      },
-                      child: Text(
-                        "Browse Parking Lot",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 17),
-                      ),
                     ),
-                    SizedBox(
-                      height: 20,
-                    )
                   ],
                 ),
               ),
-            )
-          ],
+            ],
+          ),
         );
       },
       onClosing: () {},
@@ -158,5 +170,3 @@ class BottomSheetMap extends StatelessWidget {
         desiredAccuracy: LocationAccuracy.best);
   }
 }
-
-void MapBuilder() {}
