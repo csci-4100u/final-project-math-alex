@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:park_share/Parking_map/http_helper.dart';
 import 'Account_Management/account_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -12,7 +13,8 @@ void main(List<String> args) async {
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (_) => ProviderHelper()),
-      ChangeNotifierProvider(create: (_) => AccountHandler.accountHandler)
+      ChangeNotifierProvider(create: (_) => AccountHandler.accountHandler),
+      ChangeNotifierProvider(create: (_) => HttpHelper())
     ],
     child: MyApp(),
   ));
