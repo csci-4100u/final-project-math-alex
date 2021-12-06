@@ -9,17 +9,17 @@ import 'selected_ad.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-List<AdSelected> SelectedAd = [];
+List<AdSelected> SelectedAd = []; // used to store information of selected ad
 
 class BottomSheetApp extends StatelessWidget {
   String DocumentID;
-  BottomSheetApp(this.DocumentID);
+  BottomSheetApp(this.DocumentID); // recieve selected ad id
   Widget build(BuildContext context) {
     return new StreamBuilder(
         stream: FirebaseFirestore.instance
             .collection('Ads')
             .doc(DocumentID)
-            .snapshots(),
+            .snapshots(), // Get snapshot data of the just the selected ID
         builder: (BuildContext context, AsyncSnapshot snapshot) {
           if (!snapshot.hasData) {
             return new Text("Loading");
@@ -110,8 +110,10 @@ class BottomSheetApp extends StatelessWidget {
                           color: Colors.black,
                         ))),
                 InkWell(
+                    // Detect if user pressed on the list tab
                     onTap: () {
-                      SelectedAd.clear();
+                      SelectedAd
+                          .clear(); // clear the list so its doesnt add to it
                       SelectedAd.add(AdSelected(
                           DocumentID,
                           userDocument['Available'],
@@ -128,11 +130,10 @@ class BottomSheetApp extends StatelessWidget {
                       Navigator.push(
                         context,
                         PageTransition(
-                          type: PageTransitionType.fade,
+                          type: PageTransitionType
+                              .fade, // fade effect to the next screen
                           child: Payment(),
                         ),
-
-                        // MaterialPageRoute(builder: (context) => Payment()),
                       );
                     },
                     child: Padding(

@@ -121,12 +121,10 @@ class BottomSheetMap extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => ListOfAvalaibleAds(
-                                // context
-                                //     .watch<ProviderHelper>()
-                                //     .getCurrentParkingLocation
-                                //     .name
-                                ),
+                            builder: (context) => ListOfAvalaibleAds(context
+                                .watch<ProviderHelper>()
+                                .getCurrentParkingLocation
+                                .name),
                           ),
                         );
                       },

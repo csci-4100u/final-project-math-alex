@@ -1,4 +1,3 @@
-// ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
 import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:park_share/Parking_map/parking_map.dart';
@@ -9,12 +8,16 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
 
-final ads = FirebaseFirestore.instance.collection('Ads');
-int selectedIndex = -1;
-String ParkingLot = "Founders Lot 1";
+int selectedIndex = -1; // Track selected list
+String ParkingLot = ""; //Track the selected parking lot from previous page
 
 class ListOfAvalaibleAds extends StatelessWidget {
+  ListOfAvalaibleAds(String mapSelectParkingLot) {
+    // change the parking lot based on the what was selected in the previous page
+    ParkingLot = mapSelectParkingLot;
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,12 +28,13 @@ class ListOfAvalaibleAds extends StatelessWidget {
             elevation: 5,
             title: ScaffoldWidgets()),
         body: Container(
-            child: GridViewBuilder(),
-            decoration:
-                new BoxDecoration(color: Colors.teal.withOpacity(0.1))));
+            child: ListViewBuilder(),
+            decoration: new BoxDecoration(color: Colors.teal.withOpacity(0.1))),
+        bottomNavigationBar: MyBottomNavigationBar(0));
   }
 }
 
+// Contains widgets that are made just in the scaffold
 class ScaffoldWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
@@ -67,15 +71,15 @@ class ScaffoldWidgets extends StatelessWidget {
   }
 }
 
-class GridViewBuilder extends StatefulWidget {
-  const GridViewBuilder({Key? key}) : super(key: key);
+// Used to construct the listview based on the what is in the database
+class ListViewBuilder extends StatefulWidget {
+  const ListViewBuilder({Key? key}) : super(key: key);
 
   @override
-  _GridViewBuilderState createState() => _GridViewBuilderState();
+  _ListViewBuilderState createState() => _ListViewBuilderState();
 }
 
-class _GridViewBuilderState extends State<GridViewBuilder> {
-  bool isHover = false;
+class _ListViewBuilderState extends State<ListViewBuilder> {
   @override
   Widget build(BuildContext context) {
     String userStudentNumber =
@@ -103,7 +107,7 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
                           });
                     });
                   },
-                  child: GridViewInformation(
+                  child: ListViewInformation(
                       docData['Title'],
                       docData['UserPosted'],
                       docData['Cost'].toString(),
@@ -115,23 +119,23 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
   }
 }
 
-Stream<QuerySnapshot> getFilteredData(String ParkingLot, String userLoggedIn) {
-  // if (widget.selection == "All") {
-  // return ads.snapshots();
-  // }
-  return ads
+// Construct a querysnap shot based on the filters
+Stream<QuerySnapshot> getFilteredData(String ParkingLot, String userId) {
+  final ads = FirebaseFirestore.instance.collection('Ads');
+  return ads // filters the 'Ads' collection over Parking lot and student number
       .where('ParkingLot', isEqualTo: ParkingLot)
-      .where('UserPosted', isNotEqualTo: userLoggedIn)
+      .where('UserPosted', isNotEqualTo: userId)
       .snapshots();
 }
 
-class GridViewInformation extends StatelessWidget {
+// Contains widgets that construct the individual list card
+class ListViewInformation extends StatelessWidget {
   String adPostedUser;
   String AdTitle;
   String Cost;
   String CostPerPeriod;
   int index;
-  GridViewInformation(this.AdTitle, this.adPostedUser, this.Cost,
+  ListViewInformation(this.AdTitle, this.adPostedUser, this.Cost,
       this.CostPerPeriod, this.index);
   Widget build(BuildContext context) {
     return Padding(

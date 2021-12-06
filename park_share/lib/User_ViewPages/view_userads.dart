@@ -8,8 +8,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
-final ads = FirebaseFirestore.instance.collection('Ads');
-
 class UserPostedAds extends StatefulWidget {
   const UserPostedAds({Key? key}) : super(key: key);
 
@@ -20,7 +18,10 @@ class UserPostedAds extends StatefulWidget {
 class _UserPostedAdsState extends State<UserPostedAds> {
   @override
   Widget build(BuildContext context) {
-    String StudentID = context.watch<AccountHandler>().getProfile!.getSid();
+    String StudentID = context
+        .watch<AccountHandler>()
+        .getProfile!
+        .getSid(); // Gets the student ID of User that is Logged in
     return StreamBuilder(
       stream: getFilteredData(StudentID),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
@@ -175,7 +176,12 @@ class _UserPostedAdsState extends State<UserPostedAds> {
                                     ),
                                     onPressed: () {
                                       deleteID(snapshot.data.docs[index].id,
-                                          docData['QRCodeUrl']);
+                                              docData['QRCodeUrl'])
+                                          .then((value) => ScaffoldMessenger.of(
+                                                  context)
+                                              .showSnackBar(const SnackBar(
+                                                  content:
+                                                      Text('Ad deleted!'))));
                                     })),
                           ]),
                     ],
@@ -187,6 +193,7 @@ class _UserPostedAdsState extends State<UserPostedAds> {
     );
   }
 
+// Changes the icons based on the ad's status
   Widget AvaliableIcon(bool avalaibleStatus) {
     if (avalaibleStatus == true) {
       return Container(
@@ -202,15 +209,19 @@ class _UserPostedAdsState extends State<UserPostedAds> {
             'https://thumbs.dreamstime.com/b/sold-icon-concept-logo-vector-design-207255721.jpg'));
   }
 
+// deletes ad collection based on what is selected
   Future<void> deleteID(String id, String QRCodeUrl) async {
-    await FirebaseStorage.instance
+    final ads = FirebaseFirestore.instance.collection('Ads');
+    await FirebaseStorage
+        .instance // deletes the QRCode image from the firestore storage
         .refFromURL(QRCodeUrl)
         .delete()
         .then((value) => print("QR Code deleted"));
-
+//deletes the record that has the  selected id
     await ads.doc(id).delete().then((value) => print(id + "has been deleted!"));
   }
 
+// Query out data based on filters
   Stream<QuerySnapshot> getFilteredData(String UserID) {
     final ads = FirebaseFirestore.instance.collection('Ads');
     return ads.where('UserBought', isEqualTo: UserID).snapshots();

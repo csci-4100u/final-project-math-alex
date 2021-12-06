@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Basic class used to store the selected Ad's information
 class AdSelected {
   bool Available;
   String DocumentID;
@@ -14,6 +15,7 @@ class AdSelected {
   String UserComments;
   String UserPosted;
   AdSelected(
+      //Passing all content as a constructor
       this.DocumentID,
       this.Available,
       this.AvaiableFrom,

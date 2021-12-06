@@ -1,4 +1,3 @@
-// ignore_for_file: prefer_const_constructors, annotate_overrides, file_names
 import 'package:flutter/material.dart';
 import 'package:park_share/Account_Management/account_handler.dart';
 import 'package:park_share/Bottom_Navigation_Bar/bottom_navigation_bar.dart';
@@ -9,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 import 'view_userads.dart';
 
-int selectedIndex = -1;
+int selectedIndex = -1; // Used for tracking selected QR Code
 
 class ViewQrCodes extends StatelessWidget {
   @override
@@ -19,6 +18,7 @@ class ViewQrCodes extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
             bottom: TabBar(
+              //Tab bar with two tabs, one being the QR Code and other as 'My ads'
               tabs: [
                 Tab(
                   child: Row(
@@ -57,8 +57,9 @@ class ViewQrCodes extends StatelessWidget {
           children: [
             Container(
                 child: GridViewBuilder(),
-                decoration:
-                    new BoxDecoration(color: Colors.teal.withOpacity(0.1))),
+                decoration: new BoxDecoration(
+                    color: Colors.teal.withOpacity(
+                        0.1))), // Changing the background of the tabs to light teal
             Container(
                 child: UserPostedAds(),
                 decoration:
@@ -71,6 +72,7 @@ class ViewQrCodes extends StatelessWidget {
   }
 }
 
+// Using GridView builder display data
 class GridViewBuilder extends StatefulWidget {
   const GridViewBuilder({Key? key}) : super(key: key);
 
@@ -100,7 +102,6 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
                   onTap: () {
                     setState(() {
                       selectedIndex = index;
-                      print(snapshot.data.docs[index].id);
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                         return PopUpQRCodeScreen(docData['QRCodeUrl']);
@@ -123,6 +124,7 @@ class _GridViewBuilderState extends State<GridViewBuilder> {
   }
 }
 
+// For the fullscreen effect when pressed on the QR Code
 class PopUpQRCodeScreen extends StatelessWidget {
   String QRCodeLink = "";
   PopUpQRCodeScreen(this.QRCodeLink);
@@ -145,11 +147,13 @@ class PopUpQRCodeScreen extends StatelessWidget {
   }
 }
 
+// Returns a snapshop of the filtered dataa
 Stream<QuerySnapshot> getFilteredData(String UserID) {
   final ads = FirebaseFirestore.instance.collection('Ads');
   return ads.where('UserBought', isEqualTo: UserID).snapshots();
 }
 
+// Takes in GridView information and contruct tabs based on it
 class GridViewInformation extends StatelessWidget {
   String AdTitle;
   String avaliableFrom;
